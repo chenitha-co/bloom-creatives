@@ -24,6 +24,7 @@ export default function Home() {
         </div>
         <div className="hero-orbit" aria-hidden="true"><span>B</span></div>
       </section>
+      <div className="studio-marquee" aria-label="BLOOM CREATIVES services"><div className="studio-marquee-track"><span>VISUAL IDENTITY</span><i>✳</i><span>CREATIVE DIRECTION</span><i>✳</i><span>DIGITAL EXPERIENCES</span><i>✳</i><span>VISUAL IDENTITY</span><i>✳</i><span>CREATIVE DIRECTION</span><i>✳</i><span>DIGITAL EXPERIENCES</span><i>✳</i></div></div>
       <section className="intro section-wrap" id="about">
         <p className="eyebrow">01 — A LITTLE INTRODUCTION</p>
         <div className="intro-grid">
