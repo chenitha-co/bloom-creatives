@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, CheckCircle2, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { SUPABASE_URL, supabaseHeaders } from "@/lib/supabase-public";
 
 export default function ContactForm() {
