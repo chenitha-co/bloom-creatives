@@ -70,6 +70,12 @@
 
 <footer class="section-wrap"><div class="footer-mega" aria-hidden="true">BLOOM<span>.</span></div><a class="footer-brand" href="../index.html#home" aria-label="BLOOM home"><img src="../assets/bloom-logo.svg" alt="BLOOM"></a><span>© <span id="year"></span> BLOOM CREATIVES | INDEPENDENT CREATIVE DESIGNER</span><a href="../index.html#home">BACK TO HOME ↑</a></footer><script>
 (() => {
+ // Fade gallery artwork in only after the image has loaded successfully.
+ document.querySelectorAll(".work-image-button img").forEach(img=>{
+  const reveal=()=>img.classList.add("gallery-image-fade");
+  if(img.complete&&img.naturalWidth>0)reveal();
+  else img.addEventListener("load",reveal,{once:true});
+ });
  const box=document.getElementById("work-lightbox"), preview=box&&box.querySelector("img");
  if(!box||!preview)return;
  const close=()=>{box.classList.remove("open");box.setAttribute("aria-hidden","true");preview.src="";document.body.classList.remove("work-lightbox-open");};
