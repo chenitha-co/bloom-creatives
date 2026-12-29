@@ -43,7 +43,7 @@ function htmlResponse(body, status = 200, headers = {}) {
     "Pragma": "no-cache",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
-    "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    "Content-Security-Policy": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
     ...headers
   }});
 }
@@ -115,7 +115,7 @@ export async function onRequest({ request, env, next }) {
       "Set-Cookie": COOKIE_NAME + "=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict"
     }});
   }
-  if (await validSession(cookieValue(request), env.BLOOM_SESSION_SECRET)) return next();
+  if (await validSession(cookieValue(request), env.BLOOM_SESSION_SECRET)) {\n    const upstream = await next();\n    const headers = new Headers(upstream.headers);\n    headers.set("Cache-Control", "private, no-store, no-cache, must-revalidate");\n    return new Response(upstream.body, { status: upstream.status, statusText: upstream.statusText, headers });\n  }
   if (request.method !== "GET" && request.method !== "HEAD") {
     return htmlResponse(loginPage("Please unlock the website to continue."), 401);
   }
