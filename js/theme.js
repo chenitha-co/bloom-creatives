@@ -1,11 +1,15 @@
-/* Theme: Auto (follows the device), Light or Dark. Loaded in <head> to avoid a flash. */
+/* Theme: Midnight by default; users can switch to Auto or Light. */
 (() => {
   const media = window.matchMedia("(prefers-color-scheme: dark)");
   const modes = ["auto", "light", "dark"];
   const icons = { auto: "◐", light: "☀", dark: "☾" };
   const names = { auto: "Auto", light: "Light", dark: "Midnight" };
-  let mode = "light";
-  try { const saved = localStorage.getItem("bloom-theme"); if (modes.includes(saved)) mode = saved; } catch (e) {}
+  const storageKey = "bloom-theme-v2";
+  let mode = "dark";
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (modes.includes(saved)) mode = saved;
+  } catch (e) {}
   let button;
   const apply = () => {
     document.documentElement.dataset.theme = mode === "auto" ? (media.matches ? "dark" : "light") : mode;
@@ -24,7 +28,7 @@
     button.className = "theme-toggle";
     button.addEventListener("click", () => {
       mode = modes[(modes.indexOf(mode) + 1) % modes.length];
-      try { localStorage.setItem("bloom-theme", mode); } catch (e) {}
+      try { localStorage.setItem(storageKey, mode); } catch (e) {}
       apply();
     });
     header.insertBefore(button, header.querySelector(".btn"));
