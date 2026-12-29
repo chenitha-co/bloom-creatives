@@ -271,9 +271,8 @@ body:has(.project-detail-page) .bloom-snowfall span,body:has(.project-detail-pag
   <meta name="twitter:title" content="LOGO DESIGNS | BLOOM CREATIVES">
   <meta name="twitter:description" content="Explore logo designs at BLOOM CREATIVES.">
   <meta name="twitter:image" content="https://bloom-creatives.pages.dev/assets/Orginal%20Logo%20Symbol%2004.png">
-<link rel="stylesheet" href="../css/dark-veil.css">
-<link rel="stylesheet" href="../css/galaxy.css?v=1">
 <link rel="stylesheet" href="../css/liquid-glass.css?v=5">
+<link rel="stylesheet" href="../css/no-motion.css">
 </head>
 <body>
 <header class="site-header">
@@ -388,13 +387,14 @@ body:has(.project-detail-page) .bloom-snowfall span,body:has(.project-detail-pag
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const stopSlider = () => { if (timer) window.clearInterval(timer); timer = null; };
   const clearResume = () => { if (resumeTimer) window.clearTimeout(resumeTimer); resumeTimer = null; };
-  const updateSlider = (index, behavior = "smooth") => {
+  const updateSlider = (index, behavior = "auto") => {
     activeIndex = (index + project.images.length) % project.images.length;
     slider.scrollTo({ left: activeIndex * slider.clientWidth, behavior });
   };
   const startSlider = () => {
     stopSlider();
     if (hovered || interacting || reducedMotion.matches || project.images.length < 2) return;
+    return;
     timer = window.setInterval(() => updateSlider(activeIndex + 1), 5000);
   };
   const scheduleResume = () => {
@@ -417,7 +417,4 @@ body:has(.project-detail-page) .bloom-snowfall span,body:has(.project-detail-pag
 })();
 </script>
 <script src="../js/script.js" defer></script><script src="../js/fx.js" defer></script>
-<script src="../js/dark-veil.js?v=2" defer></script>
-<script src="../js/card-veil.js?v=1" defer></script>
-<script src="../js/galaxy.js?v=1" defer></script>
 </body></html>

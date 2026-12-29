@@ -24,9 +24,8 @@
   <meta name="twitter:title" content="DESIGN GALLERY | BLOOM CREATIVES">
   <meta name="twitter:description" content="Explore selected graphic design work by BLOOM CREATIVES, including posters, branding and visual experiments.">
   <meta name="twitter:image" content="https://bloom-creatives.pages.dev/assets/Orginal%20Logo%20Symbol%2004.png">
-<link rel="stylesheet" href="../css/dark-veil.css">
-<link rel="stylesheet" href="../css/galaxy.css?v=1">
 <link rel="stylesheet" href="../css/liquid-glass.css?v=5">
+<link rel="stylesheet" href="../css/no-motion.css">
 </head>
 <body>
 <header class="site-header">
@@ -146,10 +145,10 @@
  updateGallery();
  document.querySelectorAll(".gallery-theme-slider[data-auto-scroll='true']").forEach(slider=>{
   let timer=null,paused=false;
-  const start=()=>{if(timer||paused)return;timer=setInterval(()=>{
+  const start=()=>{return;timer=setInterval(()=>{
    const max=slider.scrollWidth-slider.clientWidth;if(max<=4)return;
-   if(slider.scrollLeft>=max-8)slider.scrollTo({left:0,behavior:"smooth"});
-   else slider.scrollBy({left:slider.clientWidth*.88,behavior:"smooth"});
+   if(slider.scrollLeft>=max-8)slider.scrollTo({left:0,behavior:"auto"});
+   else slider.scrollBy({left:slider.clientWidth*.88,behavior:"auto"});
   },3000);};
   const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
   slider.addEventListener("mouseenter",()=>{paused=true;stop();});
@@ -162,7 +161,4 @@
  document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
 })();
 </script>
-<script src="../js/script.js" defer></script><script src="../js/fx.js?v=20261224-performance" defer></script><script src="../js/dark-veil.js?v=2" defer></script>
-<script src="../js/card-veil.js?v=1" defer></script>
-<script src="../js/galaxy.js?v=1" defer></script>
-</body></html>
+<script src="../js/script.js" defer></script><script src="../js/fx.js?v=20261224-performance" defer></script></body></html>

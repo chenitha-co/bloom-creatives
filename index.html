@@ -49,12 +49,9 @@
   ]
 }
   </script>
-<link rel="stylesheet" href="css/dark-veil.css">
 <link rel="stylesheet" href="css/dither-veil.css?v=three">
-<link rel="stylesheet" href="css/drift-wall.css?v=1">
-<link rel="stylesheet" href="css/galaxy.css?v=1">
-<link rel="stylesheet" href="css/metallic-logo.css?v=1">
 <link rel="stylesheet" href="css/liquid-glass.css?v=5">
+<link rel="stylesheet" href="css/no-motion.css">
 </head>
 <body>
   <header class="site-header">
@@ -82,9 +79,9 @@
         </div>
 
         <div class="hero-fan">
-          <div class="dither-veil fan-left" data-dither-veil="assets/posters/Billie%20Eilish%2004.webp" role="img" aria-label="Billie Eilish music-inspired poster"></div>
-          <div class="dither-veil fan-middle" data-dither-veil="assets/posters/hero-last-sunset.webp" role="img" aria-label="The Last Sunset poster"></div>
-          <div class="dither-veil fan-right" data-dither-veil="assets/posters/The%20Weeknd%20Design%2003.webp" role="img" aria-label="The Weeknd music-inspired poster"></div>
+          <div class="dither-veil fan-left"><img src="assets/posters/Billie%20Eilish%2004.webp" alt="Billie Eilish music-inspired poster"></div>
+          <div class="dither-veil fan-middle"><img src="assets/posters/hero-last-sunset.webp" alt="The Last Sunset poster"></div>
+          <div class="dither-veil fan-right"><img src="assets/posters/The%20Weeknd%20Design%2003.webp" alt="The Weeknd music-inspired poster"></div>
         </div>
 
         <div class="hero-social">
@@ -183,33 +180,6 @@
     <div class="footer-bottom"><span>© <span id="year"></span> BLOOM CREATIVES. ALL RIGHTS RESERVED.</span><a href="index.html#home">BACK TO TOP ↑</a></div>
   </footer>
   
-  <script>
-    (() => {
-      const section = document.querySelector(".bloom-impact");
-      if (!section || !("IntersectionObserver" in window)) return;
-      const counters = section.querySelectorAll(".impact-count");
-      const animate = () => counters.forEach((counter) => {
-        const target = Number(counter.dataset.target);
-        const duration = 1100;
-        const start = performance.now();
-        const tick = (now) => {
-          const progress = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          counter.textContent = String(Math.round(target * eased));
-          if (progress < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      });
-      const observer = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          section.classList.add("is-visible");
-          animate();
-          observer.disconnect();
-        }
-      }, { threshold: 0.35 });
-      observer.observe(section);
-    })();
-  </script>
 
 
 
@@ -257,16 +227,7 @@
     })();
   </script>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="js/animated-content.js" defer></script>
-  <script src="js/script.js?v=20261225-animated-content" defer></script><script src="js/fx.js?v=20261224-performance" defer></script>
+        <script src="js/script.js?v=20261225-animated-content" defer></script><script src="js/fx.js?v=20261224-performance" defer></script>
 
-<script src="js/dark-veil.js?v=2" defer></script>
-<script src="js/card-veil.js?v=1" defer></script>
-<script type="module" src="js/dither-veil.js?v=three"></script>
-<script src="js/drift-wall.js?v=1" defer></script>
-<script src="js/galaxy.js?v=1" defer></script>
-<script src="js/metallic-logo.js?v=1" defer></script>
 </body>
 </html>
