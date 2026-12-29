@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 export default function SiteFooter() {
   return <footer className="footer section-wrap">
     <p className="eyebrow">HAVE A PROJECT, COLLABORATION OR CREATIVE IDEA?</p>
-    <h2>Let&apos;s make<br/><span>something.</span></h2>
+    <h2>Let&apos;s make <span>something.</span></h2>
     <p className="footer-copy">Have a project, collaboration or creative idea? Tell me a little about it. Let&apos;s bring it to life with thoughtful design.</p>
     <Link className="footer-cta" href="/contact">CONTACT US <ArrowUpRight size={18}/></Link>
     <div className="footer-bottom">
