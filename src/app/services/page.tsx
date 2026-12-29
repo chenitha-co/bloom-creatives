@@ -2,8 +2,6 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 
 const services = [
   { no: "01", title: "Brand identity & logo design", text: "Build a recognisable visual identity with logo design and a considered direction for your brand.", includes: "Logo design · Brand visuals · Identity direction" },
