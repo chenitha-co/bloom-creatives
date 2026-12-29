@@ -1306,7 +1306,7 @@ html { scroll-behavior: smooth; }
    Keep them animated even when the device requests reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
-    animation: none !important;
+    animation: marquee 30s linear infinite !important;
   }
 }
 
