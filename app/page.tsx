@@ -22,9 +22,7 @@ export default function Home() {
           <a className="round-link" href="#work" aria-label="Explore selected work"><ArrowDownRight size={24} /></a>
           <span className="hero-index">01 / 04 — CREATIVE DIRECTION</span>
         </div>
-        <div className="hero-orbit" aria-hidden="true"><span>B</span></div>
       </section>
-      <div className="studio-marquee" aria-label="BLOOM CREATIVES services"><div className="studio-marquee-track"><span>VISUAL IDENTITY</span><i>✳</i><span>CREATIVE DIRECTION</span><i>✳</i><span>DIGITAL EXPERIENCES</span><i>✳</i><span>VISUAL IDENTITY</span><i>✳</i><span>CREATIVE DIRECTION</span><i>✳</i><span>DIGITAL EXPERIENCES</span><i>✳</i></div></div>
       <section className="intro section-wrap" id="about">
         <p className="eyebrow">01 — A LITTLE INTRODUCTION</p>
         <div className="intro-grid">
