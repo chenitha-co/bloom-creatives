@@ -409,3 +409,26 @@ button,.primary-btn,.footer-cta,.header-cta{cursor:pointer}
  .footer-bottom div{gap:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+
+/* Poster fan hero artwork, matching the reference commit */
+.hero h1,.hero-kicker,.hero-bottom{max-width:66%;z-index:2}
+.hero-fan{position:absolute;z-index:1;right:clamp(24px,7vw,105px);top:50%;width:min(37vw,500px);height:min(53vw,590px);max-height:78%;transform:translateY(-48%);pointer-events:none;perspective:1200px}
+.hero-fan-card{position:absolute;top:8%;width:61%;height:82%;overflow:hidden;border:1px solid rgba(255,255,255,.55);border-radius:20px;background:#170d3b;box-shadow:0 28px 70px rgba(10,3,40,.38),0 0 0 7px rgba(255,255,255,.055)}
+.hero-fan-card img{object-fit:cover}
+.hero-fan-card.fan-left{left:0;transform:rotate(-13deg) translateY(13px);opacity:.92}
+.hero-fan-card.fan-middle{left:20%;top:0;width:64%;height:92%;z-index:2;transform:rotate(0deg);box-shadow:0 35px 90px rgba(10,3,40,.48)}
+.hero-fan-card.fan-right{right:0;transform:rotate(13deg) translateY(13px);opacity:.92}
+@media(max-width:800px){
+ .hero h1,.hero-kicker,.hero-bottom{max-width:100%}
+ .hero h1{max-width:90%;font-size:clamp(54px,11vw,88px)}
+ .hero-fan{width:min(68vw,390px);height:min(78vw,430px);right:5%;top:auto;bottom:-5%;transform:none;opacity:.72}
+ .hero-bottom{max-width:70%}
+}
+@media(max-width:480px){
+ .hero{padding-bottom:220px}
+ .hero h1{max-width:100%}
+ .hero-fan{width:74vw;height:80vw;right:5%;bottom:-2%;opacity:.82}
+ .hero-bottom{max-width:100%;align-items:center}
+ .hero-bottom p{max-width:75%}
+}
