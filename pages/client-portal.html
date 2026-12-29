@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08080b"><meta name="robots" content="noindex,nofollow">
+<title> CLIENT PORTAL | BLOOM CREATIVES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/client-portal.css?v=20261224-progress-view">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon-large.svg?v=20261224">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BLOOM CREATIVES">
+  <meta property="og:title" content="Client Portal | BLOOM CREATIVES">
+  <meta property="og:description" content="Explore client portal at BLOOM CREATIVES.">
+  <meta property="og:url" content="https://bloom-creatives.pages.dev/pages/client-portal.html">
+  <meta property="og:image" content="https://bloom-creatives.pages.dev/assets/Orginal%20Logo%20Symbol%2004.png">
+  <meta property="og:image:alt" content="BLOOM CREATIVES original logo symbol">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Client Portal | BLOOM CREATIVES">
+  <meta name="twitter:description" content="Explore client portal at BLOOM CREATIVES.">
+  <meta name="twitter:image" content="https://bloom-creatives.pages.dev/assets/Orginal%20Logo%20Symbol%2004.png">
+</head>
+<body>
+<div class="ambient"></div>
+<header class="portal-nav"><a class="wordmark" href="../index.html"><span class="mark">B.</span><span>BLOOM <i>CREATIVES</i></span></a><div class="nav-right"><span class="secure"><b></b> SECURE CLIENT SPACE</span><button id="logout" class="ghost hidden">Sign out ↗</button></div></header>
+<main>
+<section id="login-view" class="login-layout bloom-auth-layout">
+ <form id="login-form" class="glass login-card bloom-auth" autocomplete="off">
+  <div class="bloom-auth-logo"><img src="../assets/bloom-logo.svg" alt="BLOOM CREATIVES"></div>
+  <p class="eyebrow">YOUR CREATIVE SPACE</p><h2>Welcome <em>back.</em></h2><p class="muted small bloom-auth-subtitle">Sign in to access your account</p><label class="bloom-auth-field">Email address<input id="email" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Your email address" required></label>
+  <label class="bloom-auth-field">Password<input id="password" type="password" autocomplete="new-password" placeholder="Enter your password" required minlength="8"></label>
+  <button class="primary bloom-auth-submit" type="submit">Sign in <span>→</span></button><p id="login-error" class="error" role="alert"></p>
+  <p class="bloom-auth-foot">Need assistance? <a href="contact.html">Contact us</a></p>
+  <p class="hint">Client accounts are created privately by BLOOM CREATIVES.</p>
+ </form>
+</section>
+<section id="dashboard" class="hidden">
+ <div class="welcome-row"><div><p class="eyebrow">YOUR CREATIVE SPACE</p><h1>Good to see you, <em id="client-name">there.</em></h1><p class="muted">Here’s what’s happening with your projects.</p></div><div class="welcome-mark">B.</div></div>
+ <div class="stats"><article class="glass stat"><span>ACTIVE PROJECTS</span><strong id="active-count">0</strong></article><article class="glass stat"><span>IN REVIEW</span><strong id="review-count">0</strong></article><article class="glass stat"><span>COMPLETED</span><strong id="complete-count">0</strong></article></div>
+ <div id="admin-panel" class="glass admin-panel hidden"><div class="section-head"><div><p class="eyebrow">WORKSPACE MANAGEMENT</p><h2>Admin studio</h2></div><span class="admin-tag">ADMIN</span></div>
+ <div class="admin-grid"><form id="client-form"><h3>Create client account</h3><label>Client name<input id="new-client-name" required></label><label>Client email<input id="new-client-email" type="email" required></label><label>Temporary password<input id="new-client-password" type="password" minlength="8" required></label><button class="primary" type="submit">Create account ↗</button><p id="client-result" class="form-result"></p></form>
+ <form id="project-form"><h3>Start a project</h3><label>Client<select id="project-client" required><option value="">Select a client</option></select></label><label>Project title<input id="project-title" required></label><label>Service<input id="project-service" placeholder="e.g. Brand identity"></label><label>Start date<input id="project-start" type="date"></label><label>Due date<input id="project-due" type="date"></label><button class="primary" type="submit">Create project ↗</button><p id="project-result" class="form-result"></p></form></div></div>
+ <div class="section-head projects-heading"><div><p class="eyebrow">YOUR WORK, IN ONE PLACE</p><h2>My projects<span>.</span></h2></div><span id="project-total" class="muted small"></span></div>
+ <div id="projects-list" class="projects-list"><div class="empty glass">Your projects will appear here.</div></div>
+ <footer class="portal-footer"><span>© BLOOM CREATIVES</span><span>THOUGHTFUL DESIGN. CLEAR PROGRESS.</span><a href="mailto:bloom.creativesss@gmail.com">NEED HELP? CONTACT US ↗</a></footer>
+</section>
+</main>
+<script type="module" src="../js/client-portal.js?v=20261224-admin-roles-v2"></script>
+</body></html>

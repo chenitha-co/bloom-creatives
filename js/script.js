@@ -69,9 +69,7 @@ document.addEventListener("click", (event) => {
     .filter((section) =>
       !section.classList.contains("bloom-impact") &&
       !section.classList.contains("hero") &&
-      !section.querySelector(".work-lightbox") &&
-      // Avoid running the basic reveal twice when a section uses the richer GSAP animation.
-      !(window.gsap && window.ScrollTrigger && (section.matches("[data-animated-content]") || section.querySelector("[data-animated-content]")))
+      !section.querySelector(".work-lightbox")
     );
   if (!sections.length || !("IntersectionObserver" in window)) return;
   sections.forEach((section) => section.classList.add("bloom-reveal"));
@@ -129,29 +127,36 @@ if (feedbackForm && window.supabase) {
   ratingButtons.forEach((button) => button.addEventListener("click", () => setFeedbackRating(Number(button.dataset.rating))));
 
   async function loadApprovedFeedback() {
-    const { data, error } = await feedbackClient.from("client_feedback")
-      .select("name, rating, feedback, created_at").eq("approved", true)
-      .order("created_at", { ascending: false }).limit(6);
-    if (error || !data || !data.length) {
-      feedbackList.innerHTML = '<p class="feedback-empty">No published feedback yet. Your words could be the first.</p>';
-      return;
+    try {
+      const { data, error } = await feedbackClient.from("client_feedback")
+        .select("name, rating, feedback, created_at").eq("approved", true)
+        .order("created_at", { ascending: false }).limit(6);
+      if (error) throw error;
+      if (!data || !data.length) {
+        feedbackList.innerHTML = '<p class="feedback-empty">No published feedback yet. Your words could be the first.</p>';
+        return;
+      }
+      feedbackList.replaceChildren(...data.map((item) => {
+        const card = document.createElement("article");
+        card.className = "feedback-item";
+        const stars = document.createElement("div");
+        stars.className = "feedback-item-stars";
+        const rating = Math.min(5, Math.max(0, Number(item.rating) || 0));
+        stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
+        const message = document.createElement("p");
+        message.textContent = item.feedback;
+        const name = document.createElement("strong");
+        name.textContent = item.name;
+        const date = document.createElement("time");
+        date.dateTime = item.created_at;
+        date.textContent = new Date(item.created_at).toLocaleDateString(undefined, {year:"numeric",month:"short"});
+        card.append(stars, message, name, date);
+        return card;
+      }));
+    } catch (error) {
+      console.error("BLOOM feedback loading:", error);
+      feedbackList.innerHTML = '<p class="feedback-empty">Client feedback could not be loaded right now. Please refresh the page.</p>';
     }
-    feedbackList.replaceChildren(...data.map((item) => {
-      const card = document.createElement("article");
-      card.className = "feedback-item";
-      const stars = document.createElement("div");
-      stars.className = "feedback-item-stars";
-      stars.textContent = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
-      const message = document.createElement("p");
-      message.textContent = item.feedback;
-      const name = document.createElement("strong");
-      name.textContent = item.name;
-      const date = document.createElement("time");
-      date.dateTime = item.created_at;
-      date.textContent = new Date(item.created_at).toLocaleDateString(undefined, {year:"numeric",month:"short"});
-      card.append(stars, message, name, date);
-      return card;
-    }));
   }
 
   feedbackForm.addEventListener("submit", async (event) => {
@@ -161,20 +166,53 @@ if (feedbackForm && window.supabase) {
     const name = String(data.get("name") || "").trim();
     const email = String(data.get("email") || "").trim();
     const message = String(data.get("feedback") || "").trim();
-    if (!rating) { feedbackStatus.textContent = "Please choose a star rating first."; return; }
-    if (name.length < 2 || message.length < 10) { feedbackStatus.textContent = "Please enter your name and at least 10 characters of feedback."; return; }
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+      feedbackStatus.textContent = "Please choose a star rating first.";
+      return;
+    }
+    if (name.length < 2 || message.length < 10) {
+      feedbackStatus.textContent = "Please enter your name and at least 10 characters of feedback.";
+      return;
+    }
+
     submitButton.disabled = true;
     submitButton.textContent = "SUBMITTING...";
     feedbackStatus.textContent = "Sending your feedback securely...";
-    const { error } = await feedbackClient.from("client_feedback").insert({name,email,rating,feedback:message,approved:false});
-    submitButton.disabled = false;
-    submitButton.innerHTML = 'SUBMIT FEEDBACK <span>↗</span>';
-    if (error) { feedbackStatus.textContent = "Sorry, your feedback could not be sent. Please try again."; return; }
-    feedbackForm.reset();
-    setFeedbackRating(0);
-    feedbackStatus.textContent = "Thank you! Your feedback was received and is awaiting review.";
+    try {
+      const { error } = await feedbackClient.from("client_feedback")
+        .insert({name,email,rating,feedback:message,approved:false});
+      if (error) throw error;
+      feedbackForm.reset();
+      setFeedbackRating(0);
+      feedbackStatus.textContent = "Thank you! Your feedback was received and is awaiting review.";
+    } catch (error) {
+      console.error("BLOOM feedback submission:", error);
+      feedbackStatus.textContent = "Sorry, your feedback could not be sent. Please try again.";
+    } finally {
+      submitButton.disabled = false;
+      submitButton.innerHTML = 'SUBMIT FEEDBACK <span>↗</span>';
+    }
   });
   loadApprovedFeedback();
 } else if (feedbackForm) {
   document.getElementById("feedback-status").textContent = "Feedback form is temporarily unavailable. Please email us instead.";
 }
+
+
+/* Smoothly tuck the floating Contact action away while the page CTA is in view. */
+(() => {
+  const contactAction = document.querySelector(".mobile-contact-button");
+  const pageCta = document.querySelector(".cta-band");
+  if (!contactAction || !pageCta || !("IntersectionObserver" in window)) return;
+
+  const ctaObserver = new IntersectionObserver(([entry]) => {
+    contactAction.classList.toggle("is-cta-visible", entry.isIntersecting);
+    contactAction.setAttribute("aria-hidden", String(entry.isIntersecting));
+    contactAction.tabIndex = entry.isIntersecting ? -1 : 0;
+  }, {
+    threshold: 0,
+    rootMargin: "-12% 0px -18% 0px"
+  });
+
+  ctaObserver.observe(pageCta);
+})();

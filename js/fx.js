@@ -35,7 +35,12 @@
     cur.setAttribute("aria-hidden", "true");
     document.body.appendChild(cur);
     let x = -100, y = -100, cx = x, cy = y;
-    addEventListener("pointermove", (e) => { x = e.clientX; y = e.clientY; cur.classList.add("is-on"); }, { passive: true });
+    let cursorFrame = 0, lastPointerMove = 0;
+    addEventListener("pointermove", (e) => {
+      x = e.clientX; y = e.clientY; lastPointerMove = performance.now();
+      cur.classList.add("is-on");
+      if (!cursorFrame) cursorFrame = requestAnimationFrame(loop);
+    }, { passive: true });
     document.addEventListener("pointerleave", () => cur.classList.remove("is-on"));
     document.addEventListener("pointerover", (e) => {
       cur.classList.toggle("is-hover", !!(e.target.closest && e.target.closest("a,button,.wp-card,.work-image-button,select")));
@@ -43,9 +48,9 @@
     const loop = () => {
       cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
       cur.style.transform = "translate3d(" + cx + "px," + cy + "px,0)";
-      requestAnimationFrame(loop);
+      if (performance.now() - lastPointerMove < 700) cursorFrame = requestAnimationFrame(loop);
+      else cursorFrame = 0;
     };
-    loop();
   }
 
   /* ---------- magnetic buttons ---------- */
@@ -78,6 +83,86 @@
       down = false;
       setTimeout(() => track.classList.remove("is-dragging"), 0);
     });
+  }
+
+  /* ---------- seasonal Christmas snowfall ---------- */
+  // A lightweight canvas overlay shared by the public pages.
+  // It stays out of the way of clicks and respects reduced-motion settings.
+  if (!reduceMotion) {
+    const snowCanvas = document.createElement("canvas");
+    snowCanvas.className = "bloom-snowfall";
+    snowCanvas.setAttribute("aria-hidden", "true");
+    Object.assign(snowCanvas.style, {
+      position: "fixed",
+      inset: "0",
+      width: "100%",
+      height: "100%",
+      pointerEvents: "none",
+      zIndex: "999",
+      opacity: "0.72"
+    });
+    document.body.appendChild(snowCanvas);
+
+    const snowContext = snowCanvas.getContext("2d", { alpha: true });
+    if (snowContext) {
+      let snowWidth = 0, snowHeight = 0, snowDpr = 1;
+      let flakes = [];
+      const makeFlake = (randomY = false) => ({
+        x: Math.random() * snowWidth,
+        y: randomY ? Math.random() * snowHeight : -8,
+        radius: 0.8 + Math.random() * 2.1,
+        speed: 0.45 + Math.random() * 1.05,
+        drift: -0.28 + Math.random() * 0.56,
+        sway: Math.random() * Math.PI * 2,
+        swaySpeed: 0.006 + Math.random() * 0.012,
+        opacity: 0.28 + Math.random() * 0.55
+      });
+      const resizeSnow = () => {
+        snowWidth = window.innerWidth;
+        snowHeight = window.innerHeight;
+        snowDpr = Math.min(window.devicePixelRatio || 1, 1.25);
+        snowCanvas.width = Math.round(snowWidth * snowDpr);
+        snowCanvas.height = Math.round(snowHeight * snowDpr);
+        snowContext.setTransform(snowDpr, 0, 0, snowDpr, 0, 0);
+        const count = snowWidth < 700 ? 18 : Math.min(48, Math.round(snowWidth / 26));
+        flakes = Array.from({ length: count }, () => makeFlake(true));
+      };
+      resizeSnow();
+      window.addEventListener("resize", resizeSnow, { passive: true });
+
+      let snowFrame = 0, lastSnowFrame = 0;
+      const snowInterval = snowWidth < 700 ? 1000 / 30 : 1000 / 45;
+      const drawSnow = (now = performance.now()) => {
+        if (document.hidden) { snowFrame = 0; return; }
+        if (now - lastSnowFrame < snowInterval) {
+          snowFrame = window.requestAnimationFrame(drawSnow);
+          return;
+        }
+        lastSnowFrame = now;
+        snowContext.clearRect(0, 0, snowWidth, snowHeight);
+        for (const flake of flakes) {
+          flake.sway += flake.swaySpeed;
+          flake.x += flake.drift + Math.sin(flake.sway) * 0.32;
+          flake.y += flake.speed;
+          if (flake.y > snowHeight + 8) {
+            flake.y = -8;
+            flake.x = Math.random() * snowWidth;
+          }
+          if (flake.x < -8) flake.x = snowWidth + 8;
+          if (flake.x > snowWidth + 8) flake.x = -8;
+          snowContext.beginPath();
+          snowContext.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+          snowContext.fillStyle = "rgba(255, 255, 255, " + flake.opacity + ")";
+          snowContext.fill();
+        }
+        snowFrame = window.requestAnimationFrame(drawSnow);
+      };
+      const startSnow = () => {
+        if (!document.hidden && !snowFrame) snowFrame = window.requestAnimationFrame(drawSnow);
+      };
+      document.addEventListener("visibilitychange", startSnow);
+      startSnow();
+    }
   }
 
   /* ---------- hero ---------- */
@@ -224,14 +309,20 @@ void main(){
   const U = (n) => gl.getUniformLocation(prog, n);
   const uRes = U("uRes"), uTime = U("uTime"), uMouse = U("uMouse"), uPhase = U("uPhase"), uTint = U("uTint");
 
-  let scale = Math.min(window.devicePixelRatio || 1, 1.5) * (innerWidth < 700 ? 0.8 : 1);
+  const mobileDevice = window.matchMedia("(max-width: 700px)").matches;
+  // Keep the animated sculpture lightweight on phones so page scrolling stays smooth.
+  let scale = Math.min(window.devicePixelRatio || 1, 1.2) * (mobileDevice ? 0.68 : 1.0);
   const resize = () => {
     const w = Math.max(2, Math.round(canvas.clientWidth * scale));
     const h = Math.max(2, Math.round(canvas.clientHeight * scale));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     gl.viewport(0, 0, w, h);
   };
-  new ResizeObserver(resize).observe(canvas);
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(resize).observe(canvas);
+  } else {
+    addEventListener("resize", resize, { passive: true });
+  }
   resize();
 
   const t0 = performance.now();
@@ -260,11 +351,14 @@ void main(){
   const frame = (now) => {
     requestAnimationFrame(frame);
     if (!visible || document.hidden) { last = now; return; }
+    // Limit ray-marching to 30 FPS on phones and 60 FPS on larger screens.
+    const frameInterval = mobileDevice ? 1000 / 30 : 1000 / 60;
+    if (now - last < frameInterval) return;
     draw(now);
-    // adaptive quality: drop render resolution on slow devices
+    // Adaptive quality: reduce render resolution if frames are consistently slow.
     const dt = now - last; last = now; frames++;
-    if (frames > 20) { slow += dt > 30 ? 1 : -1; slow = Math.max(slow, 0); }
-    if (slow > 40 && scale > 0.5) { scale *= 0.8; slow = 0; }
+    if (frames > 20) { slow += dt > (mobileDevice ? 42 : 32) ? 1 : -1; slow = Math.max(slow, 0); }
+    if (slow > 24 && scale > 0.58) { scale = Math.max(0.58, scale * 0.9); slow = 0; }
   };
   requestAnimationFrame(frame);
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); canvas.classList.remove("is-live"); });
