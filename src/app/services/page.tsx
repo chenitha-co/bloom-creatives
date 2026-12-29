@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
@@ -11,20 +11,6 @@ const services = [
   { no: "05", title: "Web design & digital experiences", text: "Plan modern, responsive digital experiences with a focus on clarity, usability and visual detail.", includes: "Website layouts · UI design · Digital visuals" },
   { no: "06", title: "Clothing & merchandise graphics", text: "Give apparel and merchandise a distinct look through original graphics and visual direction.", includes: "Apparel graphics · Clothing brand visuals" }
 ];
-
-function Navigation() {
-  return <>
-    <nav className="desktop-nav" aria-label="Main navigation">
-      <Link href="/about">About</Link><Link href="/services">Services</Link><Link href="/pricing">Pricing</Link><Link href="/store">Digital Store</Link><Link href="/gallery">Selected work</Link><Link href="/contact">Contact</Link>
-    </nav>
-    <details className="mobile-menu">
-      <summary>MENU <span>＋</span></summary>
-      <nav aria-label="Mobile navigation">
-        <Link href="/services">Services</Link><Link href="/pricing">Pricing</Link><Link href="/store">Digital Store</Link><Link href="/gallery">Selected work</Link><Link href="/contact">Contact</Link>
-      </nav>
-    </details>
-  </>;
-}
 
 export const metadata = { title: "Creative Design Services", description: "Explore BLOOM CREATIVES services including brand identity, posters, social media, print, website and clothing design." };
 
