@@ -6,11 +6,6 @@ import { useMemo, useState } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, LockKeyhole } from "lucide-react";
-import { useMemo, useState } from "react";
-
 const freeItems = [
   { title: "Event Flyer", category: "Event", theme: "violet", palette: "Violet · Lilac · Soft Pink", cover: "MAKE IT\nAN EVENT", sub: "EVENT FLYER / A4", note: "Editable A4 event flyer layout", url: "https://canva.link/2piuge0hx1jao2c" },
   { title: "Minimal CV", category: "CV", theme: "blue", palette: "Navy · Ice Blue · White", cover: "YOUR NEXT\nCHAPTER", sub: "CV / RESUME / A4", note: "Clean, professional resume layout", url: "https://canva.link/7dmapjsggvc3non" },
