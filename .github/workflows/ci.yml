@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: bloom-creatives-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -26,4 +30,11 @@ jobs:
       - name: Build static site
         run: npm run build
       - name: Verify static output
-        run: test -f out/index.html && test -f out/services.html && test -f out/pricing.html
+        run: |
+          test -f out/index.html
+          test -f out/services.html
+          test -f out/pricing.html
+          test -f out/contact.html
+          test -f out/feedback.html
+          test -f out/pages/admin.html
+          test -f out/pages/client-portal.html
