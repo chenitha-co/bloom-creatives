@@ -1,0 +1,57 @@
+/* Light theme for the inner pages. Matches css/home-light.css. Loaded last. */
+:root{--ink:#14122b;--navy:#16132f;--indigo:#5b57e0;--lav:#c9cbf5;--soft:#e6e7ee;--muted:#5e5c73}
+:root:root:root:root {color-scheme:light}
+:root:root:root:root, :root:root:root:root html {background:#424050 !important}
+:root:root:root:root body {background:radial-gradient(ellipse 60% 420px at 100% 0,#a9abee,transparent 70%) no-repeat,#f4f4f8 !important;color:var(--ink) !important;max-width:1120px;margin:24px auto !important;border-radius:36px;padding:28px clamp(16px,4vw,48px) !important;overflow-x:hidden;font-family:Outfit,system-ui,sans-serif}
+:root:root:root:root body::before, :root:root:root:root body::after {display:none !important}
+
+:root:root:root:root .lt-top {display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;margin-bottom:28px;z-index:20}
+:root:root:root:root :is(.lt-top .logo, .lt-footer) img {width:110px;height:auto;display:block;filter:brightness(0) saturate(100%) invert(31%) sepia(52%) saturate(2200%) hue-rotate(221deg)}
+:root:root:root:root .lt-nav {display:flex;gap:28px;font-size:15px}
+:root:root:root:root .lt-nav a {color:var(--ink)}
+:root:root:root:root .lt-nav a[aria-current] {color:var(--indigo);font-weight:600}
+:root:root:root:root .lt-menu {display:none;border:0;background:#fff;border-radius:12px;width:42px;height:42px;font-size:20px;color:var(--ink);cursor:pointer}
+:root:root:root:root .lt-top .btn {background:#0d0b1c;color:#fff;border-radius:999px;padding:13px 24px;font-size:14px}
+:root:root:root:root .lt-footer {margin-top:40px;text-align:center}
+:root:root:root:root .lt-footer img {margin:auto}
+:root:root:root:root .lt-footer nav {display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin:20px 0;font-size:14px}
+:root:root:root:root .lt-footer a {color:var(--ink)}
+:root:root:root:root .lt-footer p {font-size:13px;color:var(--muted)}
+
+:root:root:root:root main {width:100% !important;max-width:none !important;margin:0 !important;padding:0 !important}
+:root:root:root:root main *:not(svg, path) {color:var(--ink) !important;-webkit-text-fill-color:currentColor !important;text-shadow:none !important}
+:root:root:root:root main *:not(img, video, canvas, svg, path, .digital-product-art, .digital-product-art *) {background-color:transparent !important;background-image:none !important;box-shadow:none !important;border-color:#d6d7e3 !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+:root:root:root:root main *::before, :root:root:root:root main *::after {background-image:none !important;box-shadow:none !important}
+
+/* Sections become rounded cards */
+:root:root:root:root main :is(.section-wrap, .development-glass) {background-color:var(--soft) !important;border:0 !important;border-radius:24px !important;width:100% !important;max-width:none !important;margin:0 0 16px !important;padding:clamp(20px,4vw,40px) !important}
+:root:root:root:root main :is(.pricing-card, .work-card, .contact-form, .contact-info, .feedback-form, .feedback-list > *, .digital-product-card, .digital-store-mini-grid > *, .pricing-custom, .individual-price-row, .project-software-list > *) {background-color:#fff !important;border-radius:18px !important}
+:root:root:root:root main .pricing-card.pricing-featured {background-color:var(--lav) !important}
+:root:root:root:root main .individual-price-row {margin-bottom:8px !important;padding-inline:16px !important;border:0 !important}
+:root:root:root:root main :is(.contact-form, .contact-info, .feedback-form) {padding:24px !important}
+:root:root:root:root main :is(input, select, textarea) {background-color:#f4f4f8 !important;border:1px solid #d6d7e3 !important;border-radius:12px !important}
+:root:root:root:root main ::placeholder {color:#77758c !important;-webkit-text-fill-color:#77758c !important}
+:root:root:root:root main select option {background:#fff}
+
+/* Navy feature cards */
+:root:root:root:root main :is(.cta-band, .gallery-hero, .contact-hero .contact-info, .digital-store-hero) {background-color:var(--navy) !important;background-image:radial-gradient(circle at 90% 0,#4a428f,transparent 55%) !important}
+:root:root:root:root main :is(.cta-band, .gallery-hero, .contact-info, .digital-store-hero) *:not(svg, path, input, a) {color:#fff !important;border-color:#ffffff33 !important}
+:root:root:root:root main .contact-hero .contact-info a, :root:root:root:root main .contact-hero .contact-info a * {color:#fff !important}
+
+/* Buttons */
+:root:root:root:root main :is(.primary-btn, .pricing-button, .contact-send, .feedback-submit, .pricing-custom-link, .digital-product-buy a, .pricing-ribbon, .drive-gallery-action, .gallery-hero-actions a, .project-detail-cta a:last-child, .development-home, .work-filter-bar button.active, .work-filter-bar button[aria-pressed="true"], .rating-star.selected) {background-color:var(--indigo) !important;border-color:var(--indigo) !important;border-radius:999px !important;color:#fff !important}
+:root:root:root:root main :is(.primary-btn, .pricing-button, .contact-send, .feedback-submit, .pricing-custom-link, .digital-product-buy a, .pricing-ribbon, .drive-gallery-action, .gallery-hero-actions a, .project-detail-cta a:last-child, .development-home, .work-filter-bar button.active, .work-filter-bar button[aria-pressed="true"], .rating-star.selected) * {color:#fff !important}
+
+:root:root:root:root .work-lightbox {background:#16132ff2 !important}
+:root:root:root:root .work-lightbox * {color:#fff !important}
+
+@media(max-width:880px){
+ :root:root:root:root, :root:root:root:root html {background:#f4f4f8 !important}
+ :root:root:root:root body {margin:0 !important;border-radius:0;padding:20px 12px !important}
+ :root:root:root:root .lt-menu {display:block;margin-left:auto}
+ :root:root:root:root .lt-top .btn {display:none}
+ :root:root:root:root .lt-nav {display:none;position:absolute;top:52px;left:0;right:0;flex-direction:column;gap:16px;background:#fff;border-radius:18px;padding:20px;box-shadow:0 20px 40px #14122b33}
+ :root:root:root:root .lt-nav.open {display:flex}
+}
+:root:root:root:root main, :root:root:root:root main.development-page { background: transparent !important; min-height: 0 !important; }
+:root:root:root:root main :is(.gallery-hero, .digital-store-hero, .development-glass) { min-height: 0 !important; height: auto !important; }

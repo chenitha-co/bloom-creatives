@@ -1,5 +1,5 @@
-const menuButton = document.querySelector(".menu");
-const navLinks = document.querySelector(".navlinks");
+const menuButton = document.querySelector(".menu, .lt-menu");
+const navLinks = document.querySelector(".navlinks, .lt-nav");
 
 function closeMenu() {
   if (!menuButton || !navLinks) return;
