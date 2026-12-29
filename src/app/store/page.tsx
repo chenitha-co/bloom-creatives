@@ -6,10 +6,10 @@ import { ArrowLeft, ArrowUpRight, Download, LockKeyhole } from "lucide-react";
 import { useMemo, useState } from "react";
 
 const freeItems = [
-  { title: "Event Creative", category: "Event", image: "/assets/posters/Party Poster.png", note: "Event design resource" },
-  { title: "CV Layout", category: "CV", image: "/assets/posters/Main Poster.png", note: "Resume layout resource" },
-  { title: "Project Presentation", category: "Project", image: "/assets/posters/Hindi Poster.png", note: "Project design resource" },
-  { title: "Proposal Layout", category: "Proposal", image: "/assets/posters/Coffee Poster.png", note: "Proposal layout resource" }
+  { title: "Event Creative", category: "Event", image: "/assets/posters/Party Poster.webp", note: "Event design resource" },
+  { title: "CV Layout", category: "CV", image: "/assets/posters/Main Poster 04.webp", note: "Resume layout resource" },
+  { title: "Project Presentation", category: "Project", image: "/assets/posters/Hindi Poster 02.png", note: "Project design resource" },
+  { title: "Proposal Layout", category: "Proposal", image: "/assets/posters/Coffee Poster.webp", note: "Proposal layout resource" }
 ];
 const categories = ["All", "Event", "CV", "Project", "Proposal"];
 
