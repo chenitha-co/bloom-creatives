@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, LockKeyhole, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, LockKeyhole } from "lucide-react";
 import { useMemo, useState } from "react";
 
 const freeItems = [
@@ -41,7 +41,7 @@ export default function StorePage() {
         {visibleItems.map((item, index) => <article className="template-card" key={item.title}>
           <a className={`template-cover ${item.theme}`} href={item.url} target="_blank" rel="noreferrer" aria-label={`Open ${item.title} in Canva`}>
             <span className="cover-brand">BLOOM CREATIVES <i> / DIGITAL TEMPLATE</i></span>
-            <strong>{item.cover.split("\\n").map((line, i) => <span key={i}>{line}</span>)}</strong>
+            <strong>{item.cover.split("\n").map((line, i) => <span key={i}>{line}</span>)}</strong>
             <span className="cover-bottom"><span>{item.sub}</span><span>EDIT IN CANVA ↗</span></span>
           </a>
           <div className="template-meta"><div><span>{item.category} TEMPLATE</span><h3>{item.title}</h3><p>{item.note}</p></div><span>0{index + 1}</span></div>
