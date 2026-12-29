@@ -22,7 +22,11 @@ export default function Home() {
           <a className="round-link" href="#work" aria-label="Explore selected work"><ArrowDownRight size={24} /></a>
           <span className="hero-index">01 / 04 — CREATIVE DIRECTION</span>
         </div>
-        <div className="hero-orbit" aria-hidden="true"><span>B</span></div>
+        <div className="hero-fan" aria-label="Selected BLOOM CREATIVES poster artwork">
+          <div className="hero-fan-card fan-left"><Image src="/assets/posters/Billie Eilish 04.webp" alt="Billie Eilish poster artwork" fill sizes="(max-width: 800px) 34vw, 18vw" priority /></div>
+          <div className="hero-fan-card fan-middle"><Image src="/assets/posters/hero-last-sunset.webp" alt="The Last Sunset creative poster" fill sizes="(max-width: 800px) 38vw, 20vw" priority /></div>
+          <div className="hero-fan-card fan-right"><Image src="/assets/posters/The Weeknd Design 03.webp" alt="The Weeknd poster artwork" fill sizes="(max-width: 800px) 34vw, 18vw" priority /></div>
+        </div>
       </section>
       <div className="studio-marquee" aria-label="BLOOM CREATIVES services"><div className="studio-marquee-track"><span>VISUAL IDENTITY</span><i>✳</i><span>CREATIVE DIRECTION</span><i>✳</i><span>DIGITAL EXPERIENCES</span><i>✳</i><span>VISUAL IDENTITY</span><i>✳</i><span>CREATIVE DIRECTION</span><i>✳</i><span>DIGITAL EXPERIENCES</span><i>✳</i></div></div>
       <section className="intro section-wrap" id="about">
