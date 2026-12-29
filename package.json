@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint app src/components"
+    "lint": "eslint app src/components src/lib",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "lucide-react": "latest",
