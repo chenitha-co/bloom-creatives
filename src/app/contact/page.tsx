@@ -2,9 +2,6 @@ import { ArrowUpRight, Instagram, Mail } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import Link from "next/link";
-import { ArrowUpRight, Instagram, Mail } from "lucide-react";
-import ContactForm from "@/components/ContactForm";
 
 export default function ContactPage() {
   return <main className="inner-page">
