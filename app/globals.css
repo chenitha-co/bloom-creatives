@@ -274,3 +274,12 @@ body{overflow-x:hidden;background-image:radial-gradient(ellipse at 50% -18%,rgba
 .mobile-menu nav{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:rgba(8,8,8,.94)}
 @media(max-width:800px){.site-header:after{left:5%;right:5%}.hero:before{opacity:.14}.hero-orbit{animation-duration:32s}.scroll-reveal{transform:translate3d(0,18px,0);transition-duration:.65s}}
 @media(prefers-reduced-motion:reduce){.hero h1,.hero-kicker,.hero-bottom,.hero-orbit,.hero-orbit:before,.hero-orbit:after{animation:none!important}.scroll-reveal{opacity:1;transform:none;transition:none}}
+
+.studio-marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:19px 0;background:#050505}
+.studio-marquee-track{display:flex;align-items:center;justify-content:space-around;gap:38px;width:max-content;min-width:200%;animation:marquee-drift 34s linear infinite}
+.studio-marquee-track span{font-size:10px;letter-spacing:.2em;color:#aaa;white-space:nowrap}
+.studio-marquee-track i{font-style:normal;color:#777;font-size:13px}
+@keyframes marquee-drift{to{transform:translateX(-50%)}}
+@media(hover:hover){.studio-marquee:hover .studio-marquee-track{animation-play-state:paused}}
+@media(max-width:800px){.studio-marquee{padding:15px 0}.studio-marquee-track{gap:25px;animation-duration:42s}.studio-marquee-track span{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.studio-marquee-track{animation:none;min-width:0;flex-wrap:wrap;justify-content:center;padding:0 15px}}
