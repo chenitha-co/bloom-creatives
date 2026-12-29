@@ -1,0 +1,42 @@
+name: BLOOM CREATIVES CI
+
+on:
+  push:
+    branches: [nextjs-rebuild]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: bloom-creatives-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Lint
+        run: npm run lint
+      - name: TypeScript typecheck
+        run: npm run typecheck
+      - name: Build static site
+        run: npm run build
+      - name: Verify static output
+        run: |
+          test -f out/index.html
+          test -f out/services.html
+          test -f out/pricing.html
+          test -f out/contact.html
+          test -f out/feedback.html
+          test -f out/pages/admin.html
+          test -f out/pages/client-portal.html
