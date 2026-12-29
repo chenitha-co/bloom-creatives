@@ -136,3 +136,5 @@ export async function onRequest({ request, env, next }) {
 
   return htmlResponse(maintenancePage(), 503, { "Retry-After": "3600" });
 }
+
+// Deployment trigger: keep the private preview middleware active.
