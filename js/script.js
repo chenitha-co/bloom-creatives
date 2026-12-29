@@ -1,5 +1,5 @@
-const menuButton = document.querySelector(".menu");
-const navLinks = document.querySelector(".navlinks");
+const menuButton = document.querySelector(".menu, .lt-menu");
+const navLinks = document.querySelector(".navlinks, .lt-nav");
 
 function closeMenu() {
   if (!menuButton || !navLinks) return;
@@ -27,63 +27,6 @@ if (menuButton && navLinks) {
     if (!navLinks.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
   });
 }
-
-// Subtle blue ripple feedback wherever the page is clicked or tapped.
-const rippleStyle = document.createElement("style");
-rippleStyle.textContent = `
-  .bloom-click-ripple {
-    position: fixed;
-    z-index: 9999;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    pointer-events: none;
-    transform: translate(-50%, -50%) scale(.25);
-    background: radial-gradient(circle, rgba(255,255,255,.7) 0%, rgba(143,120,255,.4) 42%, rgba(116,87,255,0) 74%);
-    animation: bloomRipple .48s ease-out forwards;
-  }
-  @keyframes bloomRipple {
-    0% { opacity: .85; transform: translate(-50%, -50%) scale(.25); }
-    100% { opacity: 0; transform: translate(-50%, -50%) scale(5.5); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .bloom-click-ripple { animation-duration: .01ms; }
-  }
-`;
-document.head.appendChild(rippleStyle);
-
-document.addEventListener("click", (event) => {
-  if (!(event.target instanceof Element)) return;
-  const ripple = document.createElement("span");
-  ripple.className = "bloom-click-ripple";
-  ripple.style.left = event.clientX + "px";
-  ripple.style.top = event.clientY + "px";
-  document.body.appendChild(ripple);
-  ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
-  window.setTimeout(() => ripple.remove(), 600);
-});
-
-// Scroll reveal: gently pop each public content section into view.
-(() => {
-  const sections = [...document.querySelectorAll("main section, body > section")]
-    .filter((section) =>
-      !section.classList.contains("bloom-impact") &&
-      !section.classList.contains("hero") &&
-      !section.querySelector(".work-lightbox") &&
-      // Sections animated by animated-content.js skip this reveal, so they do not animate twice.
-      !(window.gsap && window.ScrollTrigger && (section.matches("[data-animated-content]") || section.querySelector("[data-animated-content]")))
-    );
-  if (!sections.length || !("IntersectionObserver" in window)) return;
-  sections.forEach((section) => section.classList.add("bloom-reveal"));
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-revealed");
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
-  sections.forEach((section) => observer.observe(section));
-})();
 
 // Discourage casual saving and dragging of portfolio images.
 document.addEventListener("contextmenu", (event) => {

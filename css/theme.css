@@ -1,0 +1,36 @@
+/* Theme button */
+.top .theme-toggle{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid #8d7fc088;background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;margin-left:auto}
+.top .theme-toggle + .btn{margin-left:0}
+@media(max-width:880px){ .top .menu, .top .lt-menu{margin-left:0 !important} }
+@media(max-width:360px){ .stats{grid-template-columns:1fr !important} }
+
+/* Midnight */
+:root[data-theme="dark"]:root:root:root:root:root{--ink:#edf4ff;--muted:#aabbd2;--soft:#101c2d;--lav:#c6dcf5;--navy:#0b1728;--indigo:#6ea8e8;color-scheme:dark}
+:root[data-theme="dark"]:root:root:root:root:root, :root[data-theme="dark"]:root:root:root:root:root html{background:#050b14 !important}
+:root[data-theme="dark"]:root:root:root:root:root body{color:var(--ink) !important}
+:root[data-theme="dark"]:root:root:root:root:root :is(body:not(:has(> .page)), .page){background:radial-gradient(ellipse 60% 420px at 100% 0,#17365a,transparent 70%) no-repeat,#07111f !important}
+:root[data-theme="dark"]:root:root:root:root:root :is(.stats a, .card:not(.navy), .btn.pale, .navlinks, .lt-nav, .menu, .lt-menu){background:#101c2d !important;color:var(--ink) !important;border-color:#263e59;box-shadow:none}
+:root[data-theme="dark"]:root:root:root:root:root :is(.plans a, .services a){background:#14243a !important;color:var(--ink)}
+:root[data-theme="dark"]:root:root:root:root:root .plans a:nth-child(2){border:2px solid var(--indigo)}
+:root[data-theme="dark"]:root:root:root:root:root .navlinks a, :root[data-theme="dark"]:root:root:root:root:root .lt-nav a{color:var(--ink)}
+:root[data-theme="dark"]:root:root:root:root:root .hero{background:radial-gradient(ellipse at 50% 0,#1d4268 0%,transparent 55%),linear-gradient(180deg,#10243b,#091626 62%,#060e19)}
+:root[data-theme="dark"]:root:root:root:root:root .word{background-image:linear-gradient(#d8eaff,#8eb8e533)}
+:root[data-theme="dark"]:root:root:root:root:root .glass.solid{background:#101c2de6;color:var(--ink)}
+:root[data-theme="dark"]:root:root:root:root:root .top .btn{background:#24496d !important;color:#fff !important}
+:root[data-theme="dark"]:root:root:root:root:root :is(.top .logo, footer) img{filter:brightness(0) invert(1) !important}
+:root[data-theme="dark"]:root:root:root:root:root main :is(.section-wrap:not(.cta-band, .gallery-hero, .digital-store-hero), .development-glass){background-color:#101c2d !important}
+:root[data-theme="dark"]:root:root:root:root:root main :is(.pricing-card, .work-card, .contact-form, .feedback-form, .feedback-list > *, .digital-product-card, .digital-store-mini-grid > *, .pricing-custom, .individual-price-row, .project-software-list > *, input, select, textarea){background-color:#14243a !important;border-color:#2a4563 !important}
+:root[data-theme="dark"]:root:root:root:root:root main .pricing-card.pricing-featured{background-color:#1c3858 !important}
+:root[data-theme="dark"]:root:root:root:root:root main select option{background:#14243a}
+:root[data-theme="dark"]:root:root:root:root:root .btn.pale{border:1px solid #45698d}
+:root:root:root:root .top .theme-toggle{box-shadow:none !important;background:transparent !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+
+/* Midnight blue accents across page components */
+:root[data-theme="dark"]:root:root:root:root:root :is(.primary-btn,.feedback-submit,.contact-send,.work-filter.active,.chip,.stats span,.plans span){background:#315f8c !important;color:#fff !important}
+:root[data-theme="dark"]:root:root:root:root:root :is(.eyebrow,.section-index span,.project-details-link,.services span,.feedback-item-stars,.rating-star.selected){color:#a9d0f5 !important}
+:root[data-theme="dark"]:root:root:root:root:root :is(.section-wrap,.gallery-page,.digital-store-main,.pricing-page,.contact-page,.feedback){color:#edf4ff}
+:root[data-theme="dark"]:root:root:root:root:root :is(.work-card,.digital-product-card,.pricing-card,.feedback-form,.contact-form){box-shadow:0 18px 50px rgba(0,0,0,.22)}
+:root[data-theme="dark"]:root:root:root:root:root .development-page{background:radial-gradient(ellipse at 50% 12%,rgba(73,139,196,.2),transparent 48%),#07111f}
+:root[data-theme="dark"]:root:root:root:root:root .development-glass{background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 52%,rgba(73,139,196,.1))}
+:root[data-theme="dark"]:root:root:root:root:root :is(.development-symbol,.development-eyebrow,.development-glass h1 span){color:#b8dcff}
+:root[data-theme="dark"]:root:root:root:root:root .development-status i{background:#8fc7f5;box-shadow:0 0 12px rgba(143,199,245,.9)}
