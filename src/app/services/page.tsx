@@ -1,4 +1,7 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -27,11 +30,7 @@ function Navigation() {
 
 export default function ServicesPage() {
   return <main className="inner-page">
-    <header className="site-header">
-      <Link className="brand" href="/" aria-label="BLOOM CREATIVES home"><Image src="/assets/bloom-logo.svg" alt="BLOOM CREATIVES" width={42} height={42} priority/><span>BLOOM <i>CREATIVES</i></span></Link>
-      <Navigation />
-      <Link className="header-cta" href="/contact">LET&apos;S CONNECT <ArrowUpRight size={15}/></Link>
-    </header>
+    <SiteHeader/>
     <section className="section-wrap service-page">
       <p className="eyebrow">WHAT BLOOM CAN CREATE WITH YOU</p>
       <h1>Thoughtful work.<br/><span>Made with purpose.</span></h1>
@@ -48,12 +47,6 @@ export default function ServicesPage() {
         <div className="service-actions"><Link className="footer-cta" href="/pricing">EXPLORE PRICING <ArrowUpRight size={18}/></Link><Link className="text-link" href="/contact">TELL ME ABOUT YOUR PROJECT <ArrowUpRight size={16}/></Link></div>
       </div>
     </section>
-    <footer className="footer section-wrap">
-      <p className="eyebrow">HAVE A PROJECT, COLLABORATION OR CREATIVE IDEA?</p>
-      <h2>Let&apos;s make<br/><span>something.</span></h2>
-      <p className="footer-copy">Tell me a little about it. Let&apos;s bring it to life with thoughtful design.</p>
-      <Link className="footer-cta" href="/contact">CONTACT US <ArrowUpRight size={18}/></Link>
-      <div className="footer-bottom"><span>© {new Date().getFullYear()} BLOOM CREATIVES</span><div><Link href="https://www.behance.net/chenithakodithu" target="_blank" rel="noreferrer">BEHANCE</Link><Link href="https://www.upwork.com/freelancers/~0109ab4d61d2de81b0" target="_blank" rel="noreferrer">UPWORK</Link><Link href="https://www.fiverr.com/s/qbjaReV" target="_blank" rel="noreferrer">FIVERR</Link></div><span>DESIGNED WITH INTENTION.</span></div>
-    </footer>
+    <SiteFooter/>
   </main>;
 }
