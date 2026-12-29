@@ -4,6 +4,8 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
+export const metadata = { title: "About the Designer", description: "Meet Chenitha Kodithuwakku, the designer behind BLOOM CREATIVES. Explore graphic design, web development and UI/UX work." };
+
 export default function AboutPage() {
   return <main className="inner-page">
     <SiteHeader/>
