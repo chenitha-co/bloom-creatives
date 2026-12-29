@@ -1,9 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 export default function AboutPage() {
   return <main className="inner-page">
