@@ -2779,20 +2779,7 @@ canvas {
 }
 
 @media (max-width:760px) {
-/* Mobile-only snowfall entry sequence. */
-
-  .mobile-announcement-overlay { overflow:hidden; isolation:isolate; }
-  .announcement-snow { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
-  .announcement-snow i {
-    position:absolute; top:-12px; left:var(--x); width:var(--size); height:var(--size);
-    border-radius:50%; background:rgba(255,255,255,.9);
-    box-shadow:0 0 9px rgba(210,190,255,.8);
-    opacity:.75; animation:bloomSnowFall var(--duration) linear var(--delay) infinite;
-  }
-  .mobile-announcement-card { position:relative; z-index:1; }
-@keyframes bloomSnowFall {
-  0% { transform:translate3d(0,-4vh,0); opacity:0; }
-  10% { opacity:.85; }
+10% { opacity:.85; }
   90% { opacity:.7; }
   100% { transform:translate3d(var(--drift),110vh,0); opacity:0; }
 }
@@ -2818,7 +2805,7 @@ html.bloom-entry-revealed body > *:not(.mobile-announcement-overlay) { animation
 @keyframes bloomLoaderProgress { from { width:0; } to { width:100%; } }
 @keyframes bloomEntryReveal { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
 @media (prefers-reduced-motion:reduce) {
-  .announcement-snow i,.bloom-loader-orbit,.bloom-entry-loader-inner img,.bloom-loader-progress i { animation:none!important; }
+  .bloom-loader-orbit,.bloom-entry-loader-inner img,.bloom-loader-progress i { animation:none!important; }
   .bloom-entry-loader { transition-duration:.01ms; }
   html.bloom-entry-revealed body > *:not(.mobile-announcement-overlay) { animation:none; }
 }
@@ -2994,7 +2981,6 @@ html.bloom-entry-revealed body > *:not(.mobile-announcement-overlay) { animation
     backdrop-filter:none;
     animation:bloomNoticeIn .35s ease both;
   }
-  .announcement-snow { display:none; }
   html.mobile-announcement-releasing .mobile-announcement-overlay {
     opacity:0;
     pointer-events:none;
@@ -4738,7 +4724,7 @@ a.wp-view-button:hover > span,
 }
 
 
-/* BLOOM CREATIVES — unified monochrome theme + subtle snowfall */
+/* BLOOM CREATIVES — unified monochrome theme */
 :root{
   --violet:#7457ff;--violet-hi:#927dff;--violet-deep:#4c35c8;
   --lilac:#101010;--ink:#000;--ink-2:#090909;--ink-3:#171717;
@@ -4751,7 +4737,7 @@ body{background:#000!important;color:#fff}
 .hero-violet{background:radial-gradient(70% 60% at 20% 20%,#262626 0%,transparent 70%),#080808!important}
 .bloom-impact{background:linear-gradient(135deg,#181818,#080808 60%,#000)!important}
 .bloom-impact:before{background:radial-gradient(45% 60% at 90% 10%,rgba(116,87,255,.14),transparent 70%),radial-gradient(45% 55% at 10% 100%,rgba(255,255,255,.035),transparent 70%)!important}
-/* Snow is rendered once by the lightweight canvas in js/fx.js. */
+
 
 
 /* Meet the Designer — in-page development notice modal */
