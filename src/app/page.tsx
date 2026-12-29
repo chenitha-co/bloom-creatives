@@ -1,7 +1,7 @@
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight, Instagram } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 const work = [
   { title: "Lewis Hamilton", type: "Motorsport editorial", image: "/assets/posters/Lewis Hamilton 07.png", className: "work-large" },
