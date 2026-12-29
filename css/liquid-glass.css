@@ -81,7 +81,7 @@
 /* ---------- Cards: the footer's look only (js/card-veil.js adds .lg-card) ---------- */
 :root:root:root .lg-card.lg-card {
   isolation: isolate;
-  background: var(--lg-fill) !important;
+  background: #000000 !important;
   border: 1px solid var(--lg-edge) !important;
   box-shadow: var(--lg-shine) !important;
   -webkit-backdrop-filter: var(--lg-blur) !important;
