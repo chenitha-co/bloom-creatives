@@ -69,7 +69,9 @@ document.addEventListener("click", (event) => {
     .filter((section) =>
       !section.classList.contains("bloom-impact") &&
       !section.classList.contains("hero") &&
-      !section.querySelector(".work-lightbox")
+      !section.querySelector(".work-lightbox") &&
+      // Avoid running the basic reveal twice when a section uses the richer GSAP animation.
+      !(window.gsap && window.ScrollTrigger && (section.matches("[data-animated-content]") || section.querySelector("[data-animated-content]")))
     );
   if (!sections.length || !("IntersectionObserver" in window)) return;
   sections.forEach((section) => section.classList.add("bloom-reveal"));
