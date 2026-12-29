@@ -4,7 +4,7 @@
   const modes = ["auto", "light", "dark"];
   const icons = { auto: "◐", light: "☀", dark: "☾" };
   const names = { auto: "Auto", light: "Light", dark: "Midnight" };
-  let mode = "auto";
+  let mode = "light";
   try { const saved = localStorage.getItem("bloom-theme"); if (modes.includes(saved)) mode = saved; } catch (e) {}
   let button;
   const apply = () => {
