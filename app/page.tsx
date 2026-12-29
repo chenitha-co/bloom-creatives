@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import BloomStory from "@/components/BloomStory";
 
 const work = [
   { title: "Lewis Hamilton", type: "Motorsport editorial", image: "/assets/posters/Lewis Hamilton 07.png", className: "work-large" },
@@ -14,16 +15,7 @@ export default function Home() {
   return (
     <main>
       <SiteHeader/>
-      <section className="hero">
-        <div className="hero-kicker"><span className="status-dot" /> INDEPENDENT CREATIVE STUDIO · EST. BLOOM</div>
-        <h1>Designing the<br /><span>next visual era.</span></h1>
-        <div className="hero-bottom">
-          <p>Thoughtful design. Distinctive identities.<br />Visual stories made to leave a mark.</p>
-          <a className="round-link" href="#work" aria-label="Explore selected work"><ArrowDownRight size={24} /></a>
-          <span className="hero-index">01 / 04 — CREATIVE DIRECTION</span>
-        </div>
-        <div className="hero-orbit" aria-hidden="true"><span>B</span></div>
-      </section>
+      <BloomStory/>
       <section className="intro section-wrap" id="about">
         <p className="eyebrow">01 — A LITTLE INTRODUCTION</p>
         <div className="intro-grid">
@@ -35,7 +27,7 @@ export default function Home() {
         <div className="section-heading"><div><p className="eyebrow">02 — SELECTED WORK</p><h2>A few things<br />we&apos;ve <span>made.</span></h2></div><p>A selection of visual experiments,<br />identities and stories.</p></div>
         <div className="work-grid">
           {work.map((item, index) => <article className={`work-card ${item.className}`} key={item.title}>
-            <div className="work-image"><Image src={item.image} alt={item.title} fill sizes="(max-width: 700px) 100vw, 50vw" priority={index === 0} /></div>
+            <div className="work-image"><Image src={item.image} alt={item.title} fill sizes="(max-width: 700px) 100vw, 50vw" /></div>
             <div className="work-meta"><div><h3>{item.title}</h3><p>{item.type}</p></div><span>0{index + 1}</span></div>
           </article>)}
         </div>

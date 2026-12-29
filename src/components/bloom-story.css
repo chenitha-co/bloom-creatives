@@ -1,0 +1,31 @@
+.story{height:700vh;height:700svh;background:#000}
+.story-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.story-poster{position:absolute;left:50%;top:50%;width:min(23vw,40vh);height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;opacity:0;box-shadow:0 30px 70px rgba(0,0,0,.6);will-change:transform,opacity}
+.story-seed{position:absolute;left:50%;top:50%;width:18px;height:18px;border-radius:50%;background:#f4f4f1;box-shadow:0 0 50px 12px rgba(255,255,255,.35);transform:translate(-50%,-50%) scale(var(--seed,1));margin-left:20%}
+.story-say{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:center;padding:0 5.2%;z-index:2}
+.story-say:not(:first-of-type){visibility:hidden}
+.story-say a{pointer-events:auto}
+.story-say h1,.story-say h2{margin:0;font-weight:700;letter-spacing:-.065em;line-height:.92;font-size:clamp(56px,10vw,170px)}
+.story-say p{margin:16px 0 0;font-size:clamp(15px,1.5vw,21px);color:#b5b5b1}
+.story-say p a{font-size:11px;font-weight:600;letter-spacing:.14em;color:#f4f4f1;border-bottom:1px solid #777;padding-bottom:6px}
+.story-say .line{display:block;overflow:hidden;padding:.05em .08em .14em 0;margin-bottom:-.08em}
+.story-say .line>span{display:block}
+.say-open h1{font-size:clamp(52px,8.4vw,142px)}
+.say-end h2{font-size:clamp(44px,6.2vw,104px)}
+.say-end p a.story-button{display:inline-block;margin-top:8px;padding:17px 28px;border:0;border-radius:99px;background:#f4f4f1;color:#000}
+.story-rail{position:absolute;right:2.2%;top:33%;height:34%;width:1px;background:rgba(255,255,255,.2)}
+.story-rail i{position:absolute;left:-5px;top:calc(var(--progress,0) * 100%);width:11px;height:11px;margin-top:-5px;border-radius:50%;background:#f4f4f1}
+@media(max-width:800px),(max-aspect-ratio:1/1){
+  .story-poster{width:min(42vw,28vh);border-radius:10px}
+  .story-say{justify-content:flex-start;padding:11svh 7% 0}
+  .story-say h1,.story-say h2{font-size:clamp(54px,17vw,120px)}
+  .say-open{justify-content:center;padding-top:0}
+  .say-open h1{font-size:clamp(46px,13vw,100px)}
+  .say-end{padding-top:5svh}
+  .say-end h2{font-size:clamp(36px,11vw,80px)}
+  .say-end{align-items:center;text-align:center}
+  .say-end p{margin-top:72svh}
+  .story-seed{margin:var(--seed-y,24svh) 0 0}
+  .story-rail{right:8px}
+}
+@media(prefers-reduced-motion:reduce){.story-poster{box-shadow:none}}
