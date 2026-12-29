@@ -75,3 +75,28 @@ a{color:inherit;text-decoration:none}
 .price-note{font-size:11px;line-height:1.8;color:#777;margin-top:25px}
 @media(max-width:800px){.service-bottom{align-items:flex-start;flex-direction:column;margin-top:70px}.price-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.price-grid{grid-template-columns:1fr}.price-card{min-height:220px;padding:23px}.service-entry{grid-template-columns:32px 1fr 20px;gap:12px}.page-lead{font-size:13px}}
+
+/* Feedback and contact */
+.feedback-intro{display:flex;gap:20px;align-items:flex-start;padding:27px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:780px}
+.feedback-intro>svg{color:#aaa;flex:none;margin-top:5px}
+.feedback-intro h2,.contact-note h2{font-size:clamp(25px,3.5vw,40px);font-weight:400;letter-spacing:-.045em;margin:0 0 10px}
+.feedback-intro p,.feedback-empty p,.feedback-invite>div>p:not(.eyebrow),.contact-note>p:not(.eyebrow){color:#999;font-size:13px;line-height:1.9;max-width:600px;margin:0}
+.feedback-empty{min-height:300px;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line);padding:50px 0}
+.feedback-empty>span{font-size:10px;letter-spacing:.15em;color:#777}
+.feedback-empty h2{font-size:clamp(35px,6vw,70px);line-height:.98;letter-spacing:-.06em;font-weight:400;margin:25px 0 15px}
+.feedback-invite{display:flex;justify-content:space-between;align-items:end;gap:30px;padding-top:80px}
+.feedback-invite h2{font-size:clamp(48px,7vw,86px);line-height:.92;letter-spacing:-.06em;font-weight:400;margin:25px 0}
+.feedback-invite h2 span{color:#777}
+.feedback-invite>div>p:not(.eyebrow){max-width:440px}
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:9%;margin-top:30px}
+.contact-details{border-top:1px solid var(--line)}
+.contact-detail{display:grid;grid-template-columns:25px 1fr 20px;gap:15px;align-items:center;padding:23px 0;border-bottom:1px solid var(--line)}
+.contact-detail>svg{color:#aaa}
+.contact-detail div{display:flex;flex-direction:column;gap:7px;min-width:0}
+.contact-detail span{font-size:9px;letter-spacing:.15em;color:#777}
+.contact-detail strong{font-size:14px;font-weight:400;overflow-wrap:anywhere}
+.contact-note{padding:30px;background:#080808;border:1px solid rgba(255,255,255,.1)}
+.contact-note h2{font-size:clamp(35px,5vw,58px);line-height:.98;margin:25px 0}
+.contact-note>p:not(.eyebrow){margin-bottom:25px}
+@media(max-width:800px){.feedback-invite{align-items:flex-start;flex-direction:column}.contact-layout{grid-template-columns:1fr;gap:35px}}
+@media(max-width:480px){.contact-note{padding:23px}.feedback-empty{min-height:250px}}
