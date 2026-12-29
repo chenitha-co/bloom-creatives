@@ -220,3 +220,5 @@ a{color:inherit;text-decoration:none}
 .feedback-privacy-note{font-size:10px;line-height:1.7;color:#777;margin:0}
 @media(max-width:800px){.feedback-wall{grid-template-columns:1fr;gap:45px}.contact-aside,.feedback-form{position:static}}
 @media(max-width:520px){.contact-form,.feedback-form,.contact-aside{padding:22px}.contact-layout{gap:25px}.approved-feedback-card{padding:20px}}
+
+.footer>.footer-cta{display:flex;width:max-content;margin:24px auto 0}
