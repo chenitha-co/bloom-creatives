@@ -110,3 +110,11 @@ body:has(#login-view:not(.hidden)){background:#030204!important}
  #login-view .bloom-auth-logo img{width:155px!important}
 }
 @media(prefers-reduced-motion:reduce){#login-view .bloom-auth-submit{transition:none}}
+
+.project-description{color:var(--muted,#999);font-size:13px;line-height:1.7;margin:10px 0 0}
+.project-updates{margin-top:18px;padding:16px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.025)}
+.project-updates>.eyebrow{margin:0 0 10px}
+.project-updates article{padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+.project-updates article p{margin:0;color:#ddd;font-size:12px;line-height:1.7;white-space:pre-wrap}
+.project-updates article time{display:block;margin-top:7px;color:#777;font-size:10px}
+.project-admin-actions .project-update-input{width:100%;min-height:76px;padding:12px;border:1px solid rgba(255,255,255,.15);background:#090909;color:#fff;border-radius:8px;font:inherit;resize:vertical}
