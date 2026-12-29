@@ -2,8 +2,6 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 
 const prices = [
   { name: "Logo Design", detail: "A distinctive logo for your brand.", lkr: "LKR 3,000+", usd: "USD $10+" },
