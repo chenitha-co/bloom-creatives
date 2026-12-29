@@ -100,3 +100,45 @@ a{color:inherit;text-decoration:none}
 .contact-note>p:not(.eyebrow){margin-bottom:25px}
 @media(max-width:800px){.feedback-invite{align-items:flex-start;flex-direction:column}.contact-layout{grid-template-columns:1fr;gap:35px}}
 @media(max-width:480px){.contact-note{padding:23px}.feedback-empty{min-height:250px}}
+
+
+/* Digital Store */
+.store-hero{padding-top:70px;padding-bottom:95px}
+.store-hero>.eyebrow{margin-top:70px}
+.store-hero .page-lead{margin-top:-35px}
+.store-scroll-link{display:inline-flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.14em;border-bottom:1px solid #777;padding:10px 0}
+.store-section{padding-top:95px}
+.store-section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:38px}
+.store-section-heading h2{font-size:clamp(45px,6.5vw,82px);font-weight:400;letter-spacing:-.065em;line-height:.95;margin:25px 0 0}
+.store-section-heading h2 span{color:#777773}
+.store-section-heading>p{font-size:12px;line-height:1.8;color:#888}
+.store-categories{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 55px}
+.store-categories button{appearance:none;background:transparent;border:1px solid rgba(255,255,255,.17);color:#aaa;padding:11px 20px;font:inherit;font-size:11px;letter-spacing:.08em;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.store-categories button:hover,.store-categories button.active{background:#f1f1ed;color:#080808;border-color:#f1f1ed}
+.template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}
+.template-card{min-width:0}
+.template-image{height:430px;position:relative;overflow:hidden;background:#101010}
+.template-image img{object-fit:cover;transition:transform .6s ease}
+.template-card:hover .template-image img{transform:scale(1.025)}
+.template-meta{display:flex;justify-content:space-between;gap:15px;padding-top:17px}
+.template-meta>div>span{font-size:9px;letter-spacing:.15em;color:#888;text-transform:uppercase}
+.template-meta h3{font-size:20px;font-weight:400;margin:8px 0 5px}
+.template-meta p{font-size:11px;color:#888;margin:0}
+.template-meta>span{font-size:10px;color:#777}
+.template-status{display:flex;align-items:center;gap:9px;border-top:1px solid var(--line);margin:20px 0 0;padding-top:13px;font-size:9px;letter-spacing:.12em;color:#777}
+.premium-card{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;padding:28px;border:1px solid rgba(255,255,255,.15);background:#050505}
+.premium-art{min-height:430px;background:#111;display:grid;place-items:center;padding:30px}
+.premium-art-inner{width:100%;height:100%;min-height:370px;border:1px solid rgba(255,255,255,.2);padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.premium-art-inner>span,.premium-art-inner>small{font-size:9px;letter-spacing:.18em;color:#aaa}
+.premium-art-inner strong{font-size:clamp(40px,5vw,70px);font-weight:400;line-height:.88;letter-spacing:-.06em}
+.premium-art-inner strong i{font-style:normal;color:#777}
+.premium-copy h3{font-size:clamp(35px,4.4vw,58px);line-height:.96;letter-spacing:-.055em;font-weight:400;margin:25px 0}
+.premium-copy h3 span{color:#777}
+.premium-copy>p:not(.eyebrow):not(.price-note){font-size:13px;color:#999;line-height:1.9;max-width:430px}
+.premium-access{display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin-top:30px}
+.premium-access>span,.premium-access>a{display:inline-flex;align-items:center;gap:9px;font-size:9px;letter-spacing:.12em}
+.premium-access>span{color:#888}
+.premium-access>a{border:1px solid #ddd;padding:13px 15px}
+.premium-copy .price-note{margin-top:17px}
+@media(max-width:800px){.store-section-heading{display:block}.store-section-heading>p{margin-top:18px}.premium-card{grid-template-columns:1fr;gap:30px}.premium-art{min-height:350px}.premium-art-inner{min-height:290px}}
+@media(max-width:520px){.store-hero{padding-top:55px}.store-hero>.eyebrow{margin-top:55px}.store-hero .page-lead{margin-top:-35px}.store-section{padding-top:75px}.store-categories{gap:8px;margin-bottom:38px}.store-categories button{padding:10px 14px}.template-grid{grid-template-columns:1fr;gap:35px}.template-image{height:390px}.premium-card{padding:15px}.premium-art{padding:18px;min-height:300px}.premium-art-inner{min-height:260px;padding:20px}.premium-access{align-items:flex-start;flex-direction:column}}
