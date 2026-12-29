@@ -26,6 +26,8 @@ function Navigation() {
   </>;
 }
 
+export const metadata = { title: "Creative Design Services", description: "Explore BLOOM CREATIVES services including brand identity, posters, social media, print, website and clothing design." };
+
 export default function ServicesPage() {
   return <main className="inner-page">
     <SiteHeader/>
