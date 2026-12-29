@@ -586,3 +586,12 @@ main{animation:bloomPageLoad .7s var(--ease) both}
 @media(max-width:700px){
   .drive-gallery-action .primary-btn{width:auto}
 }
+
+
+/* BLOOM project detail artwork motion — subtle, non-distracting, and reduced-motion safe. */
+.project-detail-image-wrap{overflow:hidden}
+.project-detail-image-wrap img{transform:translate3d(0,0,0);animation:bloomProjectArtworkFloat 8s ease-in-out infinite alternate;will-change:transform}
+@keyframes bloomProjectArtworkFloat{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-7px,0)}}
+.project-detail-image-wrap:hover img{animation-play-state:paused}
+@media(max-width:760px){.project-detail-image-wrap img{animation-duration:10s}}
+@media(prefers-reduced-motion:reduce){.project-detail-image-wrap img{animation:none!important;transform:none!important;will-change:auto}}
