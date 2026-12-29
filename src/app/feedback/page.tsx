@@ -2,6 +2,8 @@ import FeedbackWall from "@/components/FeedbackWall";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
+export const metadata = { title: "Client Feedback", description: "Read approved client feedback and share your experience with BLOOM CREATIVES." };
+
 export default function FeedbackPage() {
   return <main className="inner-page">
     <SiteHeader/>
