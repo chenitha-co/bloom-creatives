@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@700&display=swap');
+
 /* ==========================================================================
    BLOOM CREATIVES — design system v2
    Violet + ink, extended display type, iridescent chrome accents.
@@ -9,7 +11,7 @@
   --violet-hi:#8f78ff;
   --violet-deep:#4326c9;
   --lilac:#e9e4ff;
-  --ink:#000000;
+  --ink:#07050f;
   --ink-2:#100b21;
   --ink-3:#1a1432;
   --white:#fff;
@@ -198,7 +200,7 @@ h1 em,h2 em,h3 em{font-style:normal;font-weight:400;background:var(--iri);backgr
 @keyframes floatY2{0%,100%{transform:translate3d(0,0,0) rotateY(-12deg) rotateX(8deg)}50%{transform:translate3d(-8px,-18px,22px) rotateY(18deg) rotateX(-8deg)}}
 .bloom-about-copy .eyebrow{margin-bottom:6px}
 .bloom-about-copy h2{margin-bottom:28px}
-.bloom-about-copy p:not(.eyebrow){max-width:420px;color:var(--mut);font-size:16px;line-height:1.7}
+.bloom-about-copy p:not(.eyebrow){max-width:560px;color:var(--mut);font-size:17px;line-height:1.75}
 .bloom-about-button,.about-work-btn{display:inline-flex;align-items:center;gap:16px;margin-top:14px;padding:10px 10px 10px 26px;border-radius:999px;background:#fff;color:var(--ink);font:600 12px/1 var(--body);letter-spacing:.07em;transition:background .25s,color .25s,transform .25s var(--ease)}
 .bloom-about-button span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--violet);color:#fff;transition:transform .35s var(--ease)}
 .bloom-about-button:hover{background:var(--violet);color:#fff;transform:translateY(-3px)}
@@ -2779,7 +2781,20 @@ canvas {
 }
 
 @media (max-width:760px) {
-10% { opacity:.85; }
+/* Mobile-only snowfall entry sequence. */
+
+  .mobile-announcement-overlay { overflow:hidden; isolation:isolate; }
+  .announcement-snow { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+  .announcement-snow i {
+    position:absolute; top:-12px; left:var(--x); width:var(--size); height:var(--size);
+    border-radius:50%; background:rgba(255,255,255,.9);
+    box-shadow:0 0 9px rgba(210,190,255,.8);
+    opacity:.75; animation:bloomSnowFall var(--duration) linear var(--delay) infinite;
+  }
+  .mobile-announcement-card { position:relative; z-index:1; }
+@keyframes bloomSnowFall {
+  0% { transform:translate3d(0,-4vh,0); opacity:0; }
+  10% { opacity:.85; }
   90% { opacity:.7; }
   100% { transform:translate3d(var(--drift),110vh,0); opacity:0; }
 }
@@ -2805,7 +2820,7 @@ html.bloom-entry-revealed body > *:not(.mobile-announcement-overlay) { animation
 @keyframes bloomLoaderProgress { from { width:0; } to { width:100%; } }
 @keyframes bloomEntryReveal { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
 @media (prefers-reduced-motion:reduce) {
-  .bloom-loader-orbit,.bloom-entry-loader-inner img,.bloom-loader-progress i { animation:none!important; }
+  .announcement-snow i,.bloom-loader-orbit,.bloom-entry-loader-inner img,.bloom-loader-progress i { animation:none!important; }
   .bloom-entry-loader { transition-duration:.01ms; }
   html.bloom-entry-revealed body > *:not(.mobile-announcement-overlay) { animation:none; }
 }
@@ -2981,6 +2996,7 @@ html.bloom-entry-revealed body > *:not(.mobile-announcement-overlay) { animation
     backdrop-filter:none;
     animation:bloomNoticeIn .35s ease both;
   }
+  .announcement-snow { display:none; }
   html.mobile-announcement-releasing .mobile-announcement-overlay {
     opacity:0;
     pointer-events:none;
@@ -4724,7 +4740,7 @@ a.wp-view-button:hover > span,
 }
 
 
-/* BLOOM CREATIVES — unified monochrome theme */
+/* BLOOM CREATIVES — unified monochrome theme + subtle snowfall */
 :root{
   --violet:#7457ff;--violet-hi:#927dff;--violet-deep:#4c35c8;
   --lilac:#101010;--ink:#000;--ink-2:#090909;--ink-3:#171717;
@@ -4737,7 +4753,7 @@ body{background:#000!important;color:#fff}
 .hero-violet{background:radial-gradient(70% 60% at 20% 20%,#262626 0%,transparent 70%),#080808!important}
 .bloom-impact{background:linear-gradient(135deg,#181818,#080808 60%,#000)!important}
 .bloom-impact:before{background:radial-gradient(45% 60% at 90% 10%,rgba(116,87,255,.14),transparent 70%),radial-gradient(45% 55% at 10% 100%,rgba(255,255,255,.035),transparent 70%)!important}
-
+/* Snow is rendered once by the lightweight canvas in js/fx.js. */
 
 
 /* Meet the Designer — in-page development notice modal */
@@ -4860,29 +4876,30 @@ body.designer-notice-open{overflow:hidden}
 }
 
 
-/* Mobile home hero: keep the WebGL artwork visible below the copy. */
+/* Mobile only: hide the WebGL hero sculpture for a consistent layout
+   across phones. Desktop 3D animation remains unchanged. */
+@media (max-width: 767px) {
+  #hero-3d,
+  .hero-3d,
+  .hero-stage canvas {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+
+
+/* Home mobile: collapse the reserved 3D sculpture area now that WebGL is hidden.
+   Keep the hero copy, buttons and social links in normal document flow. */
 @media (max-width: 767px) {
   body:not(.private-page) main > .hero .hero-stage {
     display: flex !important;
     flex-direction: column !important;
     height: auto !important;
     min-height: 0 !important;
-    padding-bottom: 24px !important;
-    overflow: hidden !important;
+    padding-bottom: 0 !important;
   }
   body:not(.private-page) main > .hero .hero-stage > #hero-3d {
-    display: block !important;
-    visibility: visible !important;
-    position: relative !important;
-    order: 2 !important;
-    flex: 0 0 auto !important;
-    width: 100% !important;
-    height: clamp(300px, 88vw, 420px) !important;
-    max-width: 460px !important;
-    margin: 10px auto 0 !important;
-    opacity: 1 !important;
-    overflow: visible !important;
-    pointer-events: none !important;
+    display: none !important;
   }
   body:not(.private-page) main > .hero .hero-stage > .hero-copy {
     order: 1 !important;
@@ -4900,688 +4917,4 @@ body.designer-notice-open{overflow:hidden}
   body:not(.private-page) main > .hero .hero-stage > .hero-bottom-note {
     display: none !important;
   }
-}
-
-
-/* BLOOM CREATIVES — shared multi-column footer */
-.site-footer.section-wrap{display:block;width:min(1560px,calc(100% - 28px));margin:14px auto 0;padding:clamp(24px,4vw,54px) clamp(22px,5.5vw,88px) 24px;background:var(--ink);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-xl);overflow:hidden;letter-spacing:normal;font-size:14px;font-weight:400}
-.site-footer .footer-mega{font-size:clamp(76px,17vw,250px);margin:0 0 clamp(34px,5vw,64px);line-height:.78;letter-spacing:-.06em;background:linear-gradient(100deg,#fff 5%,#cfc4ff 35%,#8fe9ff 65%,#fff 95%);background-clip:text;-webkit-background-clip:text;color:transparent}
-.footer-main{display:grid;grid-template-columns:minmax(220px,1.65fr) repeat(3,minmax(130px,1fr));gap:clamp(26px,5vw,76px);padding-bottom:clamp(34px,5vw,62px)}
-.footer-about{max-width:340px}
-.site-footer .footer-brand{display:inline-flex;margin-bottom:20px}
-.site-footer .footer-brand img{width:clamp(138px,13vw,178px);max-height:42px;object-fit:contain;object-position:left center}
-.footer-about>p{max-width:310px;margin:0 0 24px;color:rgba(255,255,255,.62);font-size:14px;line-height:1.75;letter-spacing:0}
-.footer-socials{display:flex;flex-wrap:wrap;align-items:flex-start;gap:13px 20px}
-.footer-socials a{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;border-radius:0;background:transparent;color:rgba(255,255,255,.62);font-size:14px;letter-spacing:0;transition:color .2s}
-.footer-socials a:hover{background:transparent;border-color:transparent;color:#fff}
-.footer-socials span,.footer-contact a span{color:var(--violet-hi)}
-.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
-.footer-column h2{margin:4px 0 9px;color:#fff;font:600 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase}
-.footer-column>a{color:rgba(255,255,255,.62);font-size:14px;letter-spacing:0;transition:color .2s,transform .2s}
-.footer-column>a:hover{color:#fff;transform:translateX(3px)}
-.footer-contact>a:first-of-type{display:inline-flex;align-items:center;gap:9px;color:#fff}
-.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.48);font-size:10px;font-weight:600;letter-spacing:.12em}
-.footer-bottom>a{padding:9px 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;color:rgba(255,255,255,.8);transition:background .2s,color .2s}
-.footer-bottom>a:hover{background:#fff;color:var(--ink)}
-@media(max-width:760px){.site-footer.section-wrap{width:calc(100% - 16px);padding:34px 22px 20px;border-radius:24px}.footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 22px}.footer-about{grid-column:1/-1;max-width:100%}.footer-about>p{max-width:420px}.site-footer .footer-mega{font-size:clamp(64px,19vw,140px);margin-bottom:30px}.footer-bottom{align-items:flex-start;flex-direction:column;gap:14px}}
-@media(max-width:380px){.footer-main{grid-template-columns:1fr 1fr;gap:28px 14px}.footer-column>a{font-size:13px}.footer-bottom{font-size:9px}}
-
-
-/* Mobile 3D hero: restore the original high-detail WebGL sculpture below the copy. */
-@media (max-width: 767px) {
-  body:not(.private-page) main > .hero .hero-stage {
-    display: flex !important;
-    flex-direction: column !important;
-    height: auto !important;
-    min-height: 0 !important;
-    padding-bottom: 24px !important;
-    overflow: hidden !important;
-  }
-  body:not(.private-page) main > .hero .hero-stage > #hero-3d,
-  body:not(.private-page) main > .hero .hero-stage > .hero-3d {
-    display: block !important;
-    visibility: visible !important;
-    position: relative !important;
-    order: 2 !important;
-    flex: 0 0 auto !important;
-    width: 100% !important;
-    height: clamp(300px, 88vw, 420px) !important;
-    max-width: 460px !important;
-    margin: 10px auto 0 !important;
-    opacity: 1 !important;
-    overflow: visible !important;
-    pointer-events: none !important;
-  }
-  body:not(.private-page) main > .hero .hero-stage > #hero-3d canvas,
-  body:not(.private-page) main > .hero .hero-stage > .hero-3d canvas {
-    display: block !important;
-    visibility: visible !important;
-    width: 100% !important;
-    height: 100% !important;
-  }
-  body:not(.private-page) main > .hero .hero-stage > .hero-copy {
-    order: 1 !important;
-    position: relative !important;
-    z-index: 3 !important;
-  }
-  body:not(.private-page) main > .hero .hero-stage > .hero-social {
-    order: 3 !important;
-    position: relative !important;
-    z-index: 3 !important;
-    margin: 0 !important;
-  }
-}
-@media (max-width: 380px) {
-  body:not(.private-page) main > .hero .hero-stage > #hero-3d,
-  body:not(.private-page) main > .hero .hero-stage > .hero-3d {
-    height: 300px !important;
-  }
-}
-
-
-/* ================================================================
-   BLOOM CREATIVES — site-wide layout balance pass
-   Preserve the existing colours, typography, artwork and motion.
-   Normalize content widths, paired columns and section alignment.
-   ================================================================ */
-:root{
-  --bloom-content-max:1480px;
-  --bloom-section-gutter:clamp(22px,4vw,64px);
-  --bloom-section-pad:clamp(26px,4.8vw,72px);
-  --bloom-column-gap:clamp(26px,4vw,64px);
-}
-
-/* Give every main content panel the same centered outer frame. */
-main > .section-wrap,
-main .section-wrap{
-  width:min(var(--bloom-content-max),calc(100% - var(--bloom-section-gutter)))!important;
-  margin-inline:auto!important;
-}
-.section-wrap > *{min-width:0}
-
-/* Shared section headings should sit on one balanced baseline. */
-.section-heading,
-.gallery-collection-head,
-.designer-focus-heading,
-.bloom-impact-heading{
-  width:100%;
-  padding-inline:0!important;
-  column-gap:var(--bloom-column-gap);
-}
-.work-preview .section-heading{padding-right:0!important}
-
-/* Paired content blocks: equal visual weight instead of a narrow/wide split. */
-.bloom-about-intro,
-.designer-story,
-.contact-page-grid,
-.feedback-layout,
-.project-detail-page .project-detail-hero,
-.project-detail-page .project-detail-bottom,
-.project-detail-page .project-software-section{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  column-gap:var(--bloom-column-gap);
-  align-items:center;
-}
-.bloom-about-mark,
-.designer-photo,
-.contact-info,
-.contact-form,
-.feedback-intro,
-.feedback-form,
-.project-detail-image-wrap,
-.project-detail-copy{
-  min-width:0;
-}
-.contact-info,.contact-form{height:100%}
-.feedback-layout{align-items:stretch}
-
-/* Equal card rhythm across galleries, services and pricing. */
-.work-gallery-grid,
-.pricing-grid,
-.digital-product-grid,
-.process-grid{
-  align-items:stretch;
-  grid-auto-rows:1fr;
-}
-.work-card,.pricing-card,.digital-product-card,.process-card{
-  min-width:0;
-  height:100%;
-}
-.work-image-button,.digital-product-art{width:100%}
-.pricing-card{align-self:stretch}
-.bloom-impact-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-.bloom-impact-stats article{min-width:0}
-
-/* Keep horizontal portfolio rails visually centered within their section. */
-.work-preview .wp-marquee,
-.work-preview .wp-track{max-width:100%}
-.work-preview .wp-track{padding-left:0;padding-right:0}
-
-/* Laptop/tablet: use two columns only where each card still has room. */
-@media (min-width:761px) and (max-width:1100px){
-  .section-wrap{padding-inline:clamp(24px,4vw,48px)}
-  .work-gallery-grid,.pricing-grid,.digital-product-grid,.process-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-  .bloom-about-intro,.designer-story,.contact-page-grid,.feedback-layout,
-  .project-detail-page .project-detail-hero,
-  .project-detail-page .project-detail-bottom,
-  .project-detail-page .project-software-section{
-    column-gap:clamp(22px,3vw,36px);
-  }
-}
-
-/* Mobile: one clear reading column, even gutters and no side-heavy layouts. */
-@media (max-width:760px){
-  main > .section-wrap,
-  main .section-wrap{
-    width:calc(100% - 24px)!important;
-    padding-inline:clamp(16px,4.5vw,24px)!important;
-  }
-  .section-heading,.gallery-collection-head,.designer-focus-heading,.bloom-impact-heading{
-    display:flex;
-    flex-direction:column;
-    align-items:flex-start;
-    gap:16px;
-    margin-bottom:clamp(26px,6vw,42px);
-  }
-  .bloom-about-intro,.designer-story,.contact-page-grid,.feedback-layout,
-  .project-detail-page .project-detail-hero,
-  .project-detail-page .project-detail-bottom,
-  .project-detail-page .project-software-section{
-    grid-template-columns:minmax(0,1fr)!important;
-    row-gap:24px;
-  }
-  .bloom-about-mark{width:min(72%,340px);margin-inline:auto}
-  .designer-photo{min-height:clamp(320px,92vw,480px)}
-  .contact-info,.contact-form,.feedback-form{height:auto;padding:clamp(20px,5vw,28px)}
-  .work-gallery-grid,.pricing-grid,.digital-product-grid,.process-grid,
-  .bloom-impact-stats{
-    grid-template-columns:minmax(0,1fr)!important;
-    grid-auto-rows:auto;
-  }
-  .work-card,.pricing-card,.digital-product-card,.process-card,
-  .bloom-impact-stats article{height:auto}
-  .work-preview .wp-track{padding-inline:0}
-}
-
-/* Reduced motion users retain the same balanced static layout. */
-@media(prefers-reduced-motion:reduce){
-  .work-card,.pricing-card,.digital-product-card,.process-card{transition:none}
-}
-
-
-/* ==========================================================================
-   GALLERY PAGE — final desktop/mobile balance corrections
-   ========================================================================== */
-
-/* Keep the grid dedicated to project cards; supporting content sits below it. */
-.gallery-page .work-gallery-grid{
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  align-items:stretch;
-  grid-auto-rows:1fr;
-  column-gap:clamp(14px,1.5vw,22px);
-  row-gap:clamp(18px,2vw,26px);
-}
-.gallery-page .work-card{
-  display:flex;
-  flex-direction:column;
-  min-width:0;
-  height:100%;
-}
-.gallery-page .work-card-bottom{
-  flex:1 0 auto;
-  align-items:flex-start;
-  min-height:66px;
-  padding:14px 8px 8px;
-}
-.gallery-page .work-card-bottom h3{
-  font-size:clamp(14px,1.12vw,17px);
-  line-height:1.35;
-  overflow-wrap:anywhere;
-}
-.gallery-page .project-details-link{
-  flex:0 0 auto;
-  margin-top:1px;
-}
-.gallery-page .gallery-see-more-wrap{
-  display:flex;
-  justify-content:center;
-  width:100%;
-  margin:clamp(24px,3vw,40px) auto 0;
-}
-.gallery-page .work-empty-state{
-  width:100%;
-  margin:24px auto 0;
-}
-.gallery-page .gallery-disclaimer{
-  display:block;
-  width:min(100%,760px);
-  margin:clamp(26px,3.5vw,44px) auto 0;
-  text-align:center;
-}
-
-/* Tablet: two comfortable columns, avoiding narrow card footers. */
-@media (min-width:761px) and (max-width:1100px){
-  .gallery-page .work-gallery-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:18px;
-  }
-  .gallery-page .work-card-bottom h3{
-    font-size:clamp(15px,1.7vw,18px);
-  }
-}
-
-/* Mobile: remove viewport-height forcing and use a single, calm reading flow. */
-@media (max-width:760px){
-  body:not(.private-page) main.gallery-page > .gallery-hero{
-    display:block;
-    min-height:0!important;
-    height:auto!important;
-    padding-top:26px!important;
-    padding-bottom:30px!important;
-  }
-  .gallery-page .gallery-hero h1{
-    font-size:clamp(42px,12vw,64px);
-    line-height:.98;
-    margin:16px 0 0;
-  }
-  .gallery-page .gallery-hero-actions{
-    margin-top:20px!important;
-    gap:18px!important;
-  }
-  .gallery-page .gallery-hero-actions .gallery-intro{
-    max-width:100%;
-    font-size:15px;
-    line-height:1.65;
-  }
-  .gallery-page .gallery-hero-foot{
-    margin-top:26px!important;
-    padding-top:18px;
-    font-size:10px;
-    letter-spacing:.12em;
-  }
-  .gallery-page .gallery-collection-head{
-    gap:12px;
-    margin-bottom:24px;
-  }
-  .gallery-page .gallery-collection-head>span{
-    font-size:10px;
-    padding:8px 12px;
-  }
-  .gallery-page .work-gallery-grid{
-    grid-template-columns:minmax(0,1fr)!important;
-    grid-auto-rows:auto;
-    gap:18px;
-  }
-  .gallery-page .work-card{
-    padding:10px;
-  }
-  .gallery-page .work-card-bottom{
-    min-height:0;
-    gap:12px;
-    padding:13px 6px 7px;
-  }
-  .gallery-page .work-card-bottom h3{
-    font-size:clamp(16px,4.6vw,19px);
-    line-height:1.3;
-  }
-  .gallery-page .project-details-link{
-    padding:8px 10px;
-    font-size:10px;
-    letter-spacing:.06em;
-  }
-  .gallery-page .gallery-see-more-wrap{
-    margin-top:24px;
-  }
-  .gallery-page .gallery-disclaimer{
-    max-width:420px;
-    margin-top:26px;
-    padding-inline:10px;
-    font-size:12px;
-    line-height:1.65;
-  }
-  .gallery-page .work-lightbox{
-    padding:16px;
-  }
-  .gallery-page .work-lightbox img{
-    max-width:100%;
-    max-height:82svh;
-  }
-}
-
-/* Very narrow phones: let the details link sit below the title rather than squeeze it. */
-@media (max-width:380px){
-  .gallery-page .work-card-bottom{
-    flex-wrap:wrap;
-  }
-  .gallery-page .project-details-link{
-    margin-left:auto;
-  }
-}
-
-/* Honour reduced-motion settings for the horizontal poster slider. */
-@media (prefers-reduced-motion:reduce){
-  .gallery-page .gallery-theme-slider{
-    scroll-behavior:auto;
-  }
-}
-
-
-/* Desktop homepage hero refinement — keep mobile and tablet layouts untouched. */
-@media (min-width: 1025px) {
-  body:not(.private-page) main > .hero {
-    width: min(1560px, calc(100% - 48px));
-    margin: 14px auto;
-  }
-
-  body:not(.private-page) main > .hero .hero-stage {
-    position: relative;
-    min-height: clamp(680px, calc(100svh - 28px), 980px);
-    height: clamp(680px, calc(100svh - 28px), 980px);
-    overflow: hidden;
-    isolation: isolate;
-  }
-
-  /* Give the high-detail WebGL artwork a defined desktop canvas area. */
-  body:not(.private-page) main > .hero .hero-stage > #hero-3d {
-    position: absolute;
-    z-index: 1;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: auto;
-    display: block;
-    width: 61%;
-    height: 100%;
-    opacity: 1;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  body:not(.private-page) main > .hero .hero-stage > #hero-3d::before {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset: 8% 2% 8% 0;
-    background: radial-gradient(ellipse at 58% 50%,
-      rgba(116, 87, 255, .19) 0%,
-      rgba(59, 130, 246, .09) 38%,
-      transparent 72%);
-    pointer-events: none;
-  }
-
-  body:not(.private-page) main > .hero .hero-stage > #hero-3d canvas {
-    position: relative;
-    z-index: 1;
-    display: block;
-    width: 100% !important;
-    height: 100% !important;
-    pointer-events: none;
-  }
-
-  body:not(.private-page) main > .hero .hero-copy {
-    left: clamp(42px, 5.5vw, 88px);
-    top: 48%;
-    max-width: min(49%, 690px);
-    transform: translateY(-46%);
-    z-index: 3;
-  }
-
-  body:not(.private-page) main > .hero .hero h1,
-  body:not(.private-page) main > .hero h1 {
-    font-size: clamp(68px, 6.7vw, 108px);
-    line-height: .98;
-    letter-spacing: -.045em;
-    max-width: 100%;
-  }
-
-  body:not(.private-page) main > .hero .hero-copy > p {
-    max-width: 420px;
-    font-size: clamp(15px, 1.12vw, 17px);
-    line-height: 1.72;
-  }
-
-  body:not(.private-page) main > .hero .hero-actions {
-    gap: 14px;
-    margin-top: clamp(26px, 3.4vh, 38px);
-  }
-
-  body:not(.private-page) main > .hero .hero-social {
-    right: clamp(24px, 3vw, 42px);
-    bottom: clamp(26px, 4vh, 44px);
-    z-index: 4;
-  }
-
-  body:not(.private-page) main > .hero .hero-bottom-note {
-    left: clamp(42px, 5.5vw, 88px);
-    bottom: clamp(26px, 4vh, 44px);
-    z-index: 4;
-  }
-}
-
-/* Space the hero social icons below the buttons now that the 3D sculpture is gone. */
-@media (max-width:900px){
-  body:not(.private-page) main > .hero .hero-stage > .hero-social{margin-top:18px!important}
-}
-
-/* Pricing list — mobile rows follow the compact Services section layout. */
-@media (max-width: 700px) {
-  .pricing-page .individual-pricing {
-    padding-top: 28px;
-    padding-bottom: 28px;
-  }
-  .pricing-page .individual-pricing-heading {
-    padding: 0 2px;
-    margin-bottom: 24px;
-  }
-  .pricing-page .individual-pricing-list {
-    border-top-color: var(--ln);
-  }
-  .pricing-page .individual-price-row {
-    grid-template-columns: 28px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 10px;
-    min-height: 74px;
-    padding: 16px 2px;
-    border-bottom-color: var(--ln);
-    transition: none;
-  }
-  .pricing-page .individual-price-number {
-    font-size: 11px;
-  }
-  .pricing-page .individual-price-name {
-    min-width: 0;
-    font-size: clamp(15px, 4.2vw, 19px);
-    line-height: 1.25;
-    letter-spacing: -.025em;
-  }
-  .pricing-page .individual-price-row strong {
-    grid-column: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 2px;
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.2;
-    white-space: nowrap;
-  }
-  .pricing-page .individual-price-row strong .usd-price {
-    display: block;
-    margin: 2px 0 0;
-    font-size: 10px;
-    line-height: 1.2;
-  }
-  .pricing-page .individual-price-row:hover {
-    padding-left: 2px;
-    background: transparent;
-  }
-}
-@media (max-width: 380px) {
-  .pricing-page .individual-price-row {
-    grid-template-columns: 24px minmax(0, 1fr) auto;
-    gap: 7px;
-  }
-  .pricing-page .individual-price-name {
-    font-size: 14px;
-  }
-  .pricing-page .individual-price-row strong {
-    font-size: 12px;
-  }
-}
-
-/* Mobile pricing lists: use the full available section width, like Services. */
-@media (max-width: 700px) {
-  .pricing-page .individual-pricing.section-wrap {
-    width: 100% !important;
-    max-width: none !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    padding-left: 14px !important;
-    padding-right: 14px !important;
-    box-sizing: border-box;
-  }
-  .pricing-page .individual-pricing-heading {
-    padding-left: 0;
-    padding-right: 0;
-  }
-  .pricing-page .individual-pricing-list {
-    width: 100%;
-  }
-  .pricing-page .individual-price-row {
-    grid-template-columns: 30px minmax(0, 1fr) auto;
-    gap: 10px 14px;
-    min-height: 82px;
-    padding: 18px 4px;
-  }
-  .pricing-page .individual-price-name {
-    font-size: clamp(18px, 4.8vw, 22px);
-    line-height: 1.2;
-  }
-  .pricing-page .individual-price-row strong {
-    font-size: 16px;
-  }
-  .pricing-page .individual-price-row strong .usd-price {
-    font-size: 10px;
-  }
-}
-@media (max-width: 380px) {
-  .pricing-page .individual-price-row {
-    grid-template-columns: 26px minmax(0, 1fr) auto;
-    gap: 8px;
-  }
-  .pricing-page .individual-price-name {
-    font-size: 17px;
-  }
-}
-
-/* Slightly enlarge prices in both mobile pricing lists for readability. */
-@media (max-width: 700px) {
-  .pricing-page .individual-price-row strong {
-    font-size: 18px;
-  }
-  .pricing-page .individual-price-row strong .usd-price {
-    font-size: 11px;
-  }
-  .pricing-page .individual-price-row strong small:not(.usd-price) {
-    font-size: 10px;
-  }
-}
-@media (max-width: 380px) {
-  .pricing-page .individual-price-row strong {
-    font-size: 16px;
-  }
-}
-
-/* Keep the “(FROM)” label beside the amount; USD stays on the next line. */
-@media (max-width: 700px) {
-  .pricing-page .individual-price-row strong {
-    display: block;
-    text-align: right;
-    white-space: nowrap;
-    line-height: 1.35;
-  }
-  .pricing-page .individual-price-row strong .individual-price-currency,
-  .pricing-page .individual-price-row strong small:not(.usd-price) {
-    display: inline;
-  }
-  .pricing-page .individual-price-row strong .usd-price {
-    display: block;
-    text-align: right;
-  }
-}
-
-/* Restore the previous stacked mobile price layout: amount, FROM, then USD. */
-@media (max-width: 700px) {
-  .pricing-page .individual-price-row strong {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 2px;
-    text-align: right;
-    white-space: nowrap;
-    line-height: 1.2;
-    font-size: 18px;
-  }
-  .pricing-page .individual-price-row strong .individual-price-currency {
-    display: inline;
-  }
-  .pricing-page .individual-price-row strong small:not(.usd-price) {
-    display: inline;
-    font-size: 10px;
-  }
-  .pricing-page .individual-price-row strong .usd-price {
-    display: block;
-    text-align: right;
-    font-size: 11px;
-  }
-}
-@media (max-width: 380px) {
-  .pricing-page .individual-price-row strong {
-    font-size: 16px;
-  }
-}
-
-/* Desktop and tablet pricing: keep the same established visual design.
-   Mobile rules below remain untouched. */
-@media (min-width: 701px) {
-  .pricing-page .individual-price-row strong {
-    display: block;
-    text-align: right;
-    white-space: nowrap;
-    line-height: 1.25;
-  }
-  .pricing-page .individual-price-row strong .individual-price-currency {
-    display: inline;
-  }
-  .pricing-page .individual-price-row strong .usd-price {
-    display: block;
-    margin-top: 3px;
-    text-align: right;
-  }
-}
-/* Keep currency + amount together, with the USD equivalent directly underneath. */
-@media (max-width: 700px) {
-  .pricing-page .individual-price-row strong {
-    display: block !important;
-    text-align: right;
-    white-space: nowrap;
-    line-height: 1.25;
-    font-size: 18px;
-  }
-  .pricing-page .individual-price-row strong .individual-price-currency {
-    display: inline !important;
-  }
-  .pricing-page .individual-price-row strong .usd-price {
-    display: block !important;
-    margin-top: 3px;
-    text-align: right;
-    font-size: 11px;
-  }
-}
-@media (max-width: 380px) {
-  .pricing-page .individual-price-row strong { font-size: 16px; }
 }
