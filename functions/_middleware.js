@@ -60,7 +60,7 @@ function loginPage(message = "") {
     "label{display:block;font-size:13px;margin-bottom:9px;color:#ded8eb}input{width:100%;padding:15px 14px;border:1px solid #514765;border-radius:12px;background:#0d0b12;color:#fff;font:inherit;outline:none}" +
     "input:focus{border-color:#a98bff;box-shadow:0 0 0 3px #8b5cf633}button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;background:#8055e8;color:#fff;font:600 15px Arial;cursor:pointer}" +
     ".error{color:#ffb4bd;font-size:13px;margin:0 0 14px}.foot{margin-top:24px;font-size:11px;color:#827b90;text-align:center;letter-spacing:.12em}</style></head><body><main>" +
-    "<img class='logo' src='/assets/bloom-logo-hd.png' alt='BLOOM CREATIVES'><h1>Private Website Access</h1>" +
+    "<div class='foot'>BLOOM CREATIVES</div><h1>Private Website Access</h1>" +
     "<p>This website is currently available to its owner only. Enter your password to continue.</p>" +
     (safe ? "<p class='error' role='alert'>" + safe + "</p>" : "") +
     "<form method='post' action='/__unlock' autocomplete='on'><label for='password'>Owner password</label>" +
@@ -75,7 +75,7 @@ function maintenancePage() {
     "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#08070c;color:#fff;font-family:Arial,sans-serif;text-align:center}" +
     "main{width:min(100%,620px);padding:48px 32px;border:1px solid #ffffff20;border-radius:28px;background:linear-gradient(145deg,#191425,#0d0b12);box-shadow:0 24px 80px #0008}" +
     ".mark{width:76px;height:76px;object-fit:contain;margin-bottom:28px}h1{font-size:clamp(30px,6vw,48px);margin:0 0 16px;letter-spacing:-.04em}p{color:#c5bdd3;line-height:1.8;margin:0 auto;max-width:470px}.line{width:54px;height:3px;border-radius:9px;background:#9b78ef;margin:26px auto}.small{font-size:12px;letter-spacing:.18em;color:#a99bbd;text-transform:uppercase}</style></head><body><main>" +
-    "<img class='mark' src='/assets/bloom-logo-hd.png' alt='BLOOM CREATIVES'>" +
+    "<div class='small'>BLOOM CREATIVES</div>" +
     "<div class='small'>A new experience is growing</div><div class='line'></div>" +
     "<h1>We're crafting something beautiful.</h1>" +
     "<p>BLOOM CREATIVES is currently undergoing development and improvements. We're working behind the scenes to bring you a better experience. Please check back soon.</p>" +
