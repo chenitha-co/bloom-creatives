@@ -3,6 +3,8 @@ import ContactForm from "@/components/ContactForm";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
+export const metadata = { title: "Contact & Project Enquiries", description: "Start a project with BLOOM CREATIVES. Send an enquiry for graphic design, brand identity or digital experiences." };
+
 export default function ContactPage() {
   return <main className="inner-page">
     <SiteHeader/>
