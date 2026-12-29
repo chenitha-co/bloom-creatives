@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { SUPABASE_URL, supabaseHeaders } from "@/lib/supabase-public";
 
 type Feedback = { id: string; name: string; rating: number; feedback: string; created_at: string };
