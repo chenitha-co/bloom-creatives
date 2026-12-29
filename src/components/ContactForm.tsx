@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Send } from "lucide-react";
 import { SUPABASE_URL, supabaseHeaders } from "@/lib/supabase-public";
 
@@ -9,10 +9,6 @@ export default function ContactForm() {
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", service: "", message: "" });
 
-  useEffect(() => {
-    const service = new URLSearchParams(window.location.search).get("service");
-    if (service) setForm(current => ({ ...current, service }));
-  }, []);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
