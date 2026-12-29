@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Star } from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
 import { SUPABASE_URL, supabaseHeaders } from "@/lib/supabase-public";
 
 type Feedback = { id: string; name: string; rating: number; feedback: string; created_at: string };
@@ -12,21 +12,22 @@ export default function FeedbackWall() {
   const [status, setStatus] = useState("Loading approved feedback…");
   const [busy, setBusy] = useState(false);
 
-  async function load() {
-    try {
-      const response = await fetch(`${SUPABASE_URL}/rest/v1/client_feedback?select=id,name,rating,feedback,created_at&approved=eq.true&order=created_at.desc`, {
-        headers: { apikey: supabaseHeaders.apikey, Authorization: supabaseHeaders.Authorization }
-      });
+  useEffect(() => {
+    let active = true;
+    fetch(`${SUPABASE_URL}/rest/v1/client_feedback?select=id,name,rating,feedback,created_at&approved=eq.true&order=created_at.desc`, {
+      headers: { apikey: supabaseHeaders.apikey, Authorization: supabaseHeaders.Authorization }
+    }).then(async response => {
       if (!response.ok) throw new Error("Feedback is temporarily unavailable.");
-      const data = await response.json();
+      return response.json() as Promise<Feedback[]>;
+    }).then(data => {
+      if (!active) return;
       setRows(data);
       setStatus(data.length ? "" : "No approved feedback has been shared yet. Be the first to leave a note.");
-    } catch {
-      setStatus("Feedback is temporarily unavailable. Please try again later.");
-    }
-  }
-
-  useEffect(() => { void load(); }, []);
+    }).catch(() => {
+      if (active) setStatus("Feedback is temporarily unavailable. Please try again later.");
+    });
+    return () => { active = false; };
+  }, []);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
