@@ -1,9 +1,6 @@
 import FeedbackWall from "@/components/FeedbackWall";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import FeedbackWall from "@/components/FeedbackWall";
 
 export default function FeedbackPage() {
   return <main className="inner-page">
