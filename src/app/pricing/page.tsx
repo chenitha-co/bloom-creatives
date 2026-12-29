@@ -30,6 +30,8 @@ function Navigation() {
   </>;
 }
 
+export const metadata = { title: "Design Services & Pricing", description: "Explore starting prices for BLOOM CREATIVES design services in LKR and USD." };
+
 export default function PricingPage() {
   return <main className="inner-page">
     <SiteHeader/>
