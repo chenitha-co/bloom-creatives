@@ -67,6 +67,20 @@ function loginPage(message = "") {
     "<input id='password' name='password' type='password' autocomplete='current-password' required autofocus maxlength='1024'>" +
     "<button type='submit'>Unlock Website</button></form><div class='foot'>BLOOM CREATIVES · PRIVATE PREVIEW</div></main></body></html>";
 }
+function maintenancePage() {
+  return "<!doctype html><html lang='en'><head><meta charset='utf-8'>" +
+    "<meta name='viewport' content='width=device-width,initial-scale=1'>" +
+    "<meta name='robots' content='noindex,nofollow,noarchive'>" +
+    "<title>Coming Soon | BLOOM CREATIVES</title><style>" +
+    "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#08070c;color:#fff;font-family:Arial,sans-serif;text-align:center}" +
+    "main{width:min(100%,620px);padding:48px 32px;border:1px solid #ffffff20;border-radius:28px;background:linear-gradient(145deg,#191425,#0d0b12);box-shadow:0 24px 80px #0008}" +
+    ".mark{width:76px;height:76px;object-fit:contain;margin-bottom:28px}h1{font-size:clamp(30px,6vw,48px);margin:0 0 16px;letter-spacing:-.04em}p{color:#c5bdd3;line-height:1.8;margin:0 auto;max-width:470px}.line{width:54px;height:3px;border-radius:9px;background:#9b78ef;margin:26px auto}.small{font-size:12px;letter-spacing:.18em;color:#a99bbd;text-transform:uppercase}</style></head><body><main>" +
+    "<img class='mark' src='/assets/bloom-logo-hd.png' alt='BLOOM CREATIVES'>" +
+    "<div class='small'>A new experience is growing</div><div class='line'></div>" +
+    "<h1>We're crafting something beautiful.</h1>" +
+    "<p>BLOOM CREATIVES is currently undergoing development and improvements. We're working behind the scenes to bring you a better experience. Please check back soon.</p>" +
+    "<div class='line'></div><div class='small'>Thank you for your patience</div></main></body></html>";
+}
 function cookieValue(request) {
   const prefix = COOKIE_NAME + "=";
   for (const item of (request.headers.get("Cookie") || "").split(";")) {
@@ -92,6 +106,7 @@ export async function onRequest({ request, env, next }) {
       env.BLOOM_SESSION_SECRET.length < 32) {
     return htmlResponse("<!doctype html><html><meta charset='utf-8'><meta name='robots' content='noindex,nofollow'><title>Private Preview Setup</title><body style='background:#08070c;color:white;font-family:Arial;padding:48px'><h1>Private preview is not configured</h1><p>Check the encrypted Cloudflare Pages Production secrets.</p></body></html>", 503);
   }
+  if (path === "/__owner-login" && request.method === "GET") return htmlResponse(loginPage());
   if (path === "/__unlock" && request.method === "POST") {
     let form;
     try { form = await request.formData(); }
@@ -116,8 +131,5 @@ export async function onRequest({ request, env, next }) {
     }});
   }
   if (await validSession(cookieValue(request), env.BLOOM_SESSION_SECRET)) {\n    const upstream = await next();\n    const headers = new Headers(upstream.headers);\n    headers.set("Cache-Control", "private, no-store, no-cache, must-revalidate");\n    return new Response(upstream.body, { status: upstream.status, statusText: upstream.statusText, headers });\n  }
-  if (request.method !== "GET" && request.method !== "HEAD") {
-    return htmlResponse(loginPage("Please unlock the website to continue."), 401);
-  }
-  return htmlResponse(loginPage());
+  return htmlResponse(maintenancePage());
 }
