@@ -177,3 +177,15 @@ a{color:inherit;text-decoration:none}
 .palette-dots.gold{--dot-a:#24221e;--dot-b:#8d7447;--dot-c:#d4bc87;--dot-d:#f2e7d0}
 .template-open{display:inline-flex;align-items:center;gap:9px;margin-top:17px;padding-bottom:7px;border-bottom:1px solid #777;font-size:9px;letter-spacing:.14em}
 @media(max-width:520px){.template-cover{height:390px;padding:22px}.template-cover>strong{font-size:clamp(45px,13vw,68px)}}
+
+
+/* Services and pricing page refinements */
+.service-entry small{display:block;color:#777;font-size:10px;line-height:1.7;letter-spacing:.035em;margin-top:13px}
+.service-actions{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.service-actions .footer-cta{margin-top:0}
+.service-bottom h2 span,.pricing-help h2 span{color:#777773}
+.pricing-help{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-top:90px;padding-top:45px;border-top:1px solid var(--line)}
+.pricing-help h2{font-size:clamp(42px,6vw,76px);line-height:.95;letter-spacing:-.06em;font-weight:400;margin:24px 0 0}
+.pricing-help .footer-cta{margin-top:0}
+@media(max-width:800px){.service-actions{gap:18px}.pricing-help{align-items:flex-start;flex-direction:column;margin-top:65px}}
+@media(max-width:520px){.service-entry small{font-size:9px}.pricing-help h2{font-size:clamp(42px,11vw,60px)}}
