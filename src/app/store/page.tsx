@@ -1,4 +1,7 @@
-import { ArrowUpRight, LockKeyhole } from "lucide-react";
+"use client";
+
+import Link from "next/link";
+import { ArrowLeft, ArrowUpRight, LockKeyhole } from "lucide-react";
 import { useMemo, useState } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
