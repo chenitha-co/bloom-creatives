@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import ScrollEffects from "@/components/ScrollEffects";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bloom-creatives.pages.dev"),
@@ -39,13 +38,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#000000"
+  themeColor: "#080914"
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}<ScrollEffects /></body>
+      <body>{children}</body>
     </html>
   );
 }
