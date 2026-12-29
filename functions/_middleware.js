@@ -130,6 +130,11 @@ export async function onRequest({ request, env, next }) {
       "Set-Cookie": COOKIE_NAME + "=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict"
     }});
   }
-  if (await validSession(cookieValue(request), env.BLOOM_SESSION_SECRET)) {\n    const upstream = await next();\n    const headers = new Headers(upstream.headers);\n    headers.set("Cache-Control", "private, no-store, no-cache, must-revalidate");\n    return new Response(upstream.body, { status: upstream.status, statusText: upstream.statusText, headers });\n  }
+  if (await validSession(cookieValue(request), env.BLOOM_SESSION_SECRET)) {
+    const upstream = await next();
+    const headers = new Headers(upstream.headers);
+    headers.set("Cache-Control", "private, no-store, no-cache, must-revalidate");
+    return new Response(upstream.body, { status: upstream.status, statusText: upstream.statusText, headers });
+  }
   return htmlResponse(maintenancePage());
 }
