@@ -1,50 +1,27 @@
 # BLOOM CREATIVES
 
-A responsive graphic design portfolio built with HTML, CSS and JavaScript.
+A premium, responsive creative portfolio rebuilt with Next.js, React and TypeScript.
 
-## Project structure
+## Stack
+- Next.js App Router
+- React + TypeScript
+- CSS
+- Lucide icons
 
+## Development
+```bash
+npm install
+npm run dev
 ```
-bloom-creatives/
-├── index.html              # Main homepage — the only root HTML file
-├── pages/                  # All secondary HTML pages
-│   ├── about.html
-│   ├── admin.html
-│   ├── contact.html
-│   ├── feedback.html
-│   ├── gallery.html
-│   └── project.html
-├── css/
-│   ├── style.css
-│   └── admin.css
-├── js/
-│   ├── script.js
-│   ├── fx.js
-│   ├── contact.js
-│   └── admin.js
-├── assets/                 # Logos, fonts, photos and gallery artwork
-├── robots.txt
-├── sitemap.xml
-└── README.md
-```
+Open http://localhost:3000.
 
-## Technologies
+## Assets
+The original brand marks, logos, portfolio artwork and portrait remain preserved in the repository's `assets/` directory. They are being wired into the Next.js public asset path as part of the migration.
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Responsive layouts and interactive visual effects
+## Brand direction
+- Pure black foundation with neutral white and grey typography
+- Outfit typeface
+- Responsive layouts and restrained motion
+- Performance-first interactions and reduced-motion support
 
-## Run locally
-
-Open `index.html` in a modern browser, or use the VS Code Live Server extension.
-
-## Deployment
-
-The website is deployed through Cloudflare Pages.
-
-Live website: https://bloom-creatives.pages.dev/
-
----
-
-Designed with intention by **BLOOM CREATIVES**.
+BLOOM CREATIVES — Designing the next visual era.
