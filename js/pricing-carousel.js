@@ -11,12 +11,12 @@
     if (touching || document.hidden || reduced) return;
     index = (index + 1) % cards.length;
     if (index === 0) {
-      track.scrollTo({ left: 0, behavior: "smooth" });
+      track.scrollTo({ left: 0, behavior:"auto" });
     } else {
-      track.scrollTo({ left: cards[index].offsetLeft - track.offsetLeft - 16, behavior: "smooth" });
+      track.scrollTo({ left: cards[index].offsetLeft - track.offsetLeft - 16, behavior:"auto" });
     }
   };
-  const restart = () => { clearInterval(timer); timer = setInterval(step, 4200); };
+  const restart = () => { clearInterval(timer); };
   track.addEventListener("touchstart", () => { touching = true; }, { passive: true });
   track.addEventListener("touchend", () => {
     touching = false;
