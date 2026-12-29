@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
@@ -15,20 +15,6 @@ const prices = [
   { name: "Clothing Brand Design", detail: "Visual direction and design for a clothing brand.", lkr: "LKR 10,000+", usd: "USD $33+" },
   { name: "Website Design", detail: "A modern website design shaped around your goals.", lkr: "LKR 9,000+", usd: "USD $30+" }
 ];
-
-function Navigation() {
-  return <>
-    <nav className="desktop-nav" aria-label="Main navigation">
-      <Link href="/about">About</Link><Link href="/services">Services</Link><Link href="/pricing">Pricing</Link><Link href="/store">Digital Store</Link><Link href="/gallery">Selected work</Link><Link href="/contact">Contact</Link>
-    </nav>
-    <details className="mobile-menu">
-      <summary>MENU <span>＋</span></summary>
-      <nav aria-label="Mobile navigation">
-        <Link href="/services">Services</Link><Link href="/pricing">Pricing</Link><Link href="/store">Digital Store</Link><Link href="/gallery">Selected work</Link><Link href="/contact">Contact</Link>
-      </nav>
-    </details>
-  </>;
-}
 
 export const metadata = { title: "Design Services & Pricing", description: "Explore starting prices for BLOOM CREATIVES design services in LKR and USD." };
 
