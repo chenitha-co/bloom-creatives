@@ -12,7 +12,7 @@ function Navigation() {
   return (
     <>
       <nav className="desktop-nav" aria-label="Main navigation">
-        <Link href="/about">About</Link><Link href="/services">Services</Link><Link href="/pricing">Pricing</Link><Link href="/gallery">Selected work</Link><Link href="/contact">Contact</Link>
+        <Link href="/about">About</Link><Link href="/services">Services</Link><Link href="/pricing">Pricing</Link><Link href="/store">Digital Store</Link><Link href="/gallery">Selected work</Link><Link href="/contact">Contact</Link>
       </nav>
       <details className="mobile-menu">
         <summary>MENU <span>＋</span></summary>
