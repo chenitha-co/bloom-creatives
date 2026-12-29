@@ -595,3 +595,9 @@ main{animation:bloomPageLoad .7s var(--ease) both}
 .project-detail-image-wrap:hover img{animation-play-state:paused}
 @media(max-width:760px){.project-detail-image-wrap img{animation-duration:10s}}
 @media(prefers-reduced-motion:reduce){.project-detail-image-wrap img{animation:none!important;transform:none!important;will-change:auto}}
+
+
+/* Gallery artwork fades in after loading, without delaying the layout. */
+.work-image-button img{opacity:0;transition:opacity .28s ease,transform .8s var(--ease)}
+.work-image-button img.gallery-image-fade{opacity:1}
+@media(prefers-reduced-motion:reduce){.work-image-button img{transition:none;opacity:1}}
