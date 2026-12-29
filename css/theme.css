@@ -1,0 +1,17 @@
+/* Theme button (both modes) */
+.top .theme-toggle{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid #8886;background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;margin-left:auto}
+.top .theme-toggle + .btn{margin-left:0}
+@media(max-width:880px){ .top .menu, .top .lt-menu{margin-left:0 !important} }
+@media(max-width:360px){ .stats{grid-template-columns:1fr !important} }
+
+/* Dark mode: every white or light surface becomes #000000 */
+:root[data-theme="dark"]:root:root:root:root:root{--ink:#f5f5fa;--muted:#b9b7cc;--soft:#000000;color-scheme:dark}
+:root[data-theme="dark"]:root:root:root:root:root, :root[data-theme="dark"]:root:root:root:root:root html, :root[data-theme="dark"]:root:root:root:root:root body, :root[data-theme="dark"]:root:root:root:root:root .page{background:#000000 !important}
+:root[data-theme="dark"]:root:root:root:root:root body{color:var(--ink) !important}
+:root[data-theme="dark"]:root:root:root:root:root :is(.stats a, .card:not(.navy), .plans a, .services a, .btn.pale, .navlinks, .lt-nav, .menu, .lt-menu){background:#000000 !important;color:var(--ink) !important;border:1px solid #2a2a35;box-shadow:none}
+@media(min-width:881px){ :root[data-theme="dark"]:root:root:root:root:root :is(.navlinks, .lt-nav){border:0} }
+:root[data-theme="dark"]:root:root:root:root:root .plans a:nth-child(2){border:2px solid var(--indigo)}
+:root[data-theme="dark"]:root:root:root:root:root .btn.dark, :root[data-theme="dark"]:root:root:root:root:root .top .btn{background:#000000 !important;color:#fff !important;border:1px solid #3a3a48}
+:root[data-theme="dark"]:root:root:root:root:root main :is(.section-wrap:not(.cta-band, .gallery-hero, .digital-store-hero), .development-glass, .pricing-card, .work-card, .contact-form, .feedback-form, .feedback-list > *, .digital-product-card, .digital-store-mini-grid > *, .pricing-custom, .individual-price-row, .project-software-list > *, input, select, textarea){background-color:#000000 !important;border:1px solid #2a2a35 !important}
+:root[data-theme="dark"]:root:root:root:root:root main .pricing-card.pricing-featured{border:2px solid var(--indigo) !important}
+:root[data-theme="dark"]:root:root:root:root:root main select option{background:#000000}
