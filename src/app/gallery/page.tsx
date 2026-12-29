@@ -3,8 +3,6 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 const projects=[
  {title:"Lewis Hamilton",type:"Motorsport editorial poster",image:"/assets/posters/Lewis Hamilton 07.png"},
