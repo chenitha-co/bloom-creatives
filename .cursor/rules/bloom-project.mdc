@@ -1,6 +1,0 @@
----
-description: BLOOM Creatives repository-wide project rules
-alwaysApply: true
----
-
-Follow the complete Cursor and repository-wide instructions in `AI-INSTRUCTIONS/CURSOR.mdc` and `AI-INSTRUCTIONS/AGENTS.md`. They are mandatory. Never change any website colour unless the user explicitly requests that exact colour change.
