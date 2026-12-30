@@ -24,7 +24,7 @@ async function updateReferences(dir) {
   try { entries = await readdir(dir, { withFileTypes: true }); } catch { return; }
   for (const entry of entries) {
     const path = join(dir, entry.name);
-    if (entry.isDirectory()) await updateReferences(path);
+    if (entry.isDirectory()) { if (!["node_modules", ".git", ".next", ".open-next"].includes(entry.name)) await updateReferences(path); }
     else if (/\.(html|css|js|json|xml|txt|svg)$/i.test(entry.name)) {
       const data = await readFile(path, "utf8");
       const updated = data
@@ -35,5 +35,5 @@ async function updateReferences(dir) {
     }
   }
 }
-await updateReferences(resolve(root, "public"));
+await updateReferences(root);
 console.log("BLOOM assets copied; URI-unsafe poster filename normalized for Cloudflare.");
