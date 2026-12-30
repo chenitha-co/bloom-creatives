@@ -9,7 +9,7 @@ An independent creative studio creating distinctive brand identities, visual cam
 [Website](https://bloom-creatives.pages.dev/) · [Repository](https://github.com/chenitha-co/bloom-creatives) · [Report an issue](https://github.com/chenitha-co/bloom-creatives/issues)
 
 ![Status](https://img.shields.io/badge/status-in%20development-8c63ff)
-![Framework](https://img.shields.io/badge/Next.js- App-black?logo=nextdotjs)
+![Framework](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-enabled-3178C6?logo=typescript)
 ![License](https://img.shields.io/badge/license-proprietary-lightgrey)
 
@@ -19,46 +19,29 @@ An independent creative studio creating distinctive brand identities, visual cam
 
 ## About
 
-**Bloom Creatives** is a creative studio based in Sri Lanka, working with brands and ideas worldwide. This repository contains the source code for the Bloom Creatives website.
+**Bloom Creatives** is a creative studio based in Sri Lanka, working with brands and ideas worldwide. This repository contains the Bloom Creatives website source code.
 
-The current codebase is an early Next.js foundation. The complete website, portfolio content, integrations and production workflows are still being developed. The live website and this repository may not yet represent the same release.
-
-## Project status
-
-> **Work in progress.** Do not treat this repository as a finished production release.
-
-| Area | Status |
-| --- | --- |
-| Next.js App Router foundation | In progress |
-| TypeScript configuration | Added |
-| Responsive visual foundation | Initial implementation |
-| Portfolio and gallery content | To be integrated |
-| Supabase services | Environment template only |
-| Authentication and client portal | Not implemented in this starter |
-| Admin dashboard | Not implemented in this starter |
-| Production deployment pipeline | To be configured |
+The application uses the Next.js App Router with TypeScript and React. The website includes home, about, contact, feedback, gallery, pricing, services and store routes. Existing artwork and media are maintained in the repository's assets directory.
 
 ## Technology
 
 - **Next.js** — application framework and routing
 - **React** — user interface
 - **TypeScript** — typed application code
-- **Tailwind CSS** — utility styling foundation
-- **Sass** — optional stylesheet authoring
-- **GSAP / ScrollTrigger** — animation
-- **Framer Motion** — interface motion
+- **Tailwind CSS / Sass** — styling
+- **GSAP / Framer Motion** — animation and interaction
 - **Lenis** — smooth scrolling
-- **Three.js** — optional 3D experiences
-- **Supabase** — planned backend services
+- **Three.js** — 3D experiences
+- **Supabase** — backend integration
 - **Lucide React** — interface icons
-
-These are the tools currently declared in the project. Not every dependency is necessarily used by the current starter page.
+- **OpenNext for Cloudflare** — Cloudflare Workers adapter
+- **Wrangler** — Cloudflare development and deployment CLI
 
 ## Getting started
 
 ### Requirements
 
-- Node.js 20.9 or later
+- Node.js 22 or later
 - npm
 - Git
 
@@ -89,7 +72,7 @@ On Windows PowerShell:
 Copy-Item .env.example .env.local
 ```
 
-Add the values for the services you configure. Never commit real credentials, access tokens, or private keys. The Supabase variables are optional until the related features are implemented.
+Add the values for the services you configure. Never commit real credentials, access tokens, or private keys. The Supabase variables are optional for tasks that do not use Supabase.
 
 ### 4. Start the development server
 
@@ -99,64 +82,74 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-### 5. Create a production build
-
-```bash
-npm run build
-npm run start
-```
-
 ## Available scripts
 
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Start the local development server |
-| `npm run build` | Create a production build |
-| `npm run start` | Run the production server |
-| `npm run lint` | Run ESLint |
+| `npm run build` | Create a standard Next.js production build |
+| `npm run start` | Run the production Next.js server |
+| `npm run lint` | Run ESLint across the project |
+| `npm run typecheck` | Check TypeScript without emitting files |
+| `npm run cf:build` | Build the application for Cloudflare Workers using OpenNext |
+| `npm run cf:preview` | Build and preview the Cloudflare Worker locally |
+| `npm run cf:deploy` | Build and deploy the Worker using Wrangler |
+| `npm run cf:typegen` | Generate Wrangler environment types |
+
+## Cloudflare deployment
+
+This project uses **OpenNext for Cloudflare** and deploys as a **Cloudflare Worker**, not as a static Pages/Jekyll site.
+
+1. In Cloudflare, open **Workers & Pages**.
+2. Create a Worker and connect this GitHub repository using the Workers Builds flow.
+3. Use the `main` branch for production.
+4. Set the build command to `npm run cf:build`.
+5. Set the deploy command to `npx opennextjs-cloudflare deploy`.
+6. Set the root directory to the repository root.
+7. Configure the required production environment variables in the Worker settings.
+8. Confirm that the Worker has the required bindings and assets configuration from `wrangler.jsonc`.
+
+For a local deployment, authenticate Wrangler first, configure the production environment variables, then run:
+
+```bash
+npm run cf:deploy
+```
+
+See the [OpenNext Cloudflare guide](https://opennext.js.org/cloudflare) and [Cloudflare Workers Builds documentation](https://developers.cloudflare.com/workers/ci-cd/builds/).
 
 ## Repository structure
 
 ```text
 bloom-creatives/
-├── assets/                 # Existing project assets
+├── assets/                  # Existing project artwork and media
+├── public/                  # Public files served by Next.js
 ├── src/
-│   └── app/
-│       ├── globals.css     # Global styles
-│       ├── layout.tsx      # Root layout and metadata
-│       └── page.tsx        # Home page
-├── .env.example            # Environment variable template
-├── .gitignore
+│   ├── app/                 # App Router pages and global styles
+│   ├── components/          # Shared UI components
+│   └── lib/                 # Shared utilities and integrations
+├── scripts/                 # Asset preparation scripts
+├── .github/workflows/       # CI quality checks
+├── AGENTS.md                # Instructions for AI coding agents
 ├── next.config.ts
+├── open-next.config.ts
+├── wrangler.jsonc
 ├── package.json
-├── postcss.config.mjs
-├── tsconfig.json
-├── LICENSE.md
-├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
-└── SECURITY.md
+└── tsconfig.json
 ```
 
-The existing `assets/` directory is retained. Add new assets there in a clearly named subdirectory and reference them using paths appropriate to the app's public asset strategy.
+The repository may contain additional route and component folders. Keep existing assets and files unless a change has been explicitly requested and its impact has been checked.
 
 ## Design direction
 
-The Bloom visual identity uses a premium dark foundation:
-
-- Main background: `#000000`
-- Accent: royal violet
-- Typography: bold, editorial and high-contrast
-- Motion: smooth, purposeful and respectful of reduced-motion preferences
-
-Keep new UI consistent with the existing identity. Avoid introducing unrelated accent colours or changing established layouts without a clear requirement.
+Preserve the existing Bloom Creatives visual identity and the exact established design treatments. Do not change the palette, typography, layouts, animations, content, or artwork as part of unrelated maintenance work. See [AGENTS.md](AGENTS.md) for the mandatory project rules.
 
 ## Environment variables
 
-See [`.env.example`](.env.example). Never put secret values in client-side variables. Only variables prefixed with `NEXT_PUBLIC_` are exposed to the browser.
+See [`.env.example`](.env.example). Never commit real credentials. Only variables prefixed with `NEXT_PUBLIC_` are exposed to the browser; do not put secrets in them.
 
 ## Contributing
 
-This is currently a proprietary project. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting suggestions or changes. A GitHub fork does not grant permission to reuse Bloom Creatives' code, brand identity, artwork or assets outside the permissions stated in [LICENSE.md](LICENSE.md).
+This is a proprietary project. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting suggestions or changes. A GitHub fork does not grant permission to reuse Bloom Creatives' code, brand identity, artwork or assets outside the permissions stated in [LICENSE.md](LICENSE.md).
 
 ## Security
 
