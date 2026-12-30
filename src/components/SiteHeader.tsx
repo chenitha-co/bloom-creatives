@@ -7,7 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 export default function SiteHeader() {
   return <header className="site-header">
     <Link className="brand" href="/" aria-label="BLOOM CREATIVES home">
-      <Image src="/assets/bloom-logo.svg" alt="BLOOM CREATIVES" width={42} height={42} priority/>
+      <Image src="/assets/Bloom%20White%20Symbol%20Removebg.png" alt="BLOOM CREATIVES" width={42} height={42} priority/>
       <span>BLOOM <i>CREATIVES</i></span>
     </Link>
     <nav className="desktop-nav" aria-label="Main navigation">
