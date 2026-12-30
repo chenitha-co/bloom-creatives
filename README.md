@@ -6,7 +6,7 @@
 
 An independent creative studio creating distinctive brand identities, visual campaigns and digital experiences.
 
-[Website](https://bloom-creatives.pages.dev/) · [Repository](https://github.com/ig-chenitha/bloom-creatives) · [Report an issue](https://github.com/ig-chenitha/bloom-creatives/issues)
+[Website](https://bloom-creatives.pages.dev/) · [Repository](https://github.com/chenitha-co/bloom-creatives) · [Report an issue](https://github.com/chenitha-co/bloom-creatives/issues)
 
 ![Status](https://img.shields.io/badge/status-in%20development-8c63ff)
 ![Framework](https://img.shields.io/badge/Next.js- App-black?logo=nextdotjs)
