@@ -38,6 +38,6 @@
     "tailwindcss": "latest",
     "typescript": "latest",
     "@opennextjs/cloudflare": "latest",
-    "wrangler": "latest"
+    "wrangler": "https://pkg.pr.new/wrangler@14467"
   }
 }
