@@ -3,10 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/prepare-assets.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "prebuild": "node scripts/prepare-assets.mjs",
+    "prestart": "node scripts/prepare-assets.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "latest",
