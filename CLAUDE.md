@@ -1,7 +1,6 @@
 # Claude Code Instructions
 
-Before doing any work in this repository, read the root `AGENTS.md` in full and follow it as the authoritative project instruction source.
+Read [`Instructions/CLAUDE.md`](Instructions/CLAUDE.md) and the root `AGENTS.md` in full before working. The root `AGENTS.md` is authoritative.
 
 @AGENTS.md
-
-Do not create alternate or conflicting project rules. If any instruction here appears inconsistent, the root `AGENTS.md` is authoritative.
+@Instructions/CLAUDE.md
