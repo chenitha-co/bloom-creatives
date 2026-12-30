@@ -24,7 +24,7 @@ export default function Home() {
         </div>
         <div className="hero-fan" aria-label="Selected BLOOM CREATIVES poster artwork">
           <div className="hero-fan-card fan-left"><Image src="/assets/posters/Billie Eilish 04.webp" alt="Billie Eilish poster artwork" fill sizes="(max-width: 800px) 34vw, 18vw" priority /></div>
-          <div className="hero-fan-card fan-middle"><Image src="/assets/posters/hero-last-sunset.webp" alt="Coffee poster advertising design" fill sizes="(max-width: 800px) 38vw, 20vw" priority /></div>
+          <div className="hero-fan-card fan-middle"><Image src="/assets/posters/Coffee Poster.webp" alt="Coffee poster advertising design" fill sizes="(max-width: 800px) 38vw, 20vw" priority /></div>
           <div className="hero-fan-card fan-right"><Image src="/assets/posters/The Weeknd Design 03.webp" alt="The Weeknd poster artwork" fill sizes="(max-width: 800px) 34vw, 18vw" priority /></div>
         </div>
       </section>
