@@ -16,7 +16,7 @@ export default function SiteHeader() {
     <details className="mobile-menu">
       <summary>MENU <span>＋</span></summary>
       <nav aria-label="Mobile navigation">
-        <Link href="/services">Services</Link><Link href="/pricing">Pricing</Link><Link href="/store">Digital Store</Link><Link href="/gallery">Selected work</Link><Link href="/feedback">Feedback</Link><Link href="/contact">Contact</Link>
+        <Link href="/about">About</Link><Link href="/services">Services</Link><Link href="/pricing">Pricing</Link><Link href="/store">Digital Store</Link><Link href="/gallery">Selected work</Link><Link href="/feedback">Feedback</Link><Link href="/contact">Contact</Link>
       </nav>
     </details>
     <Link className="header-cta" href="/contact">LET&apos;S CONNECT <ArrowUpRight size={15}/></Link>
