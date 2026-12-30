@@ -9,7 +9,10 @@
     "start": "next start",
     "lint": "eslint",
     "prebuild": "node scripts/prepare-assets.mjs",
-    "prestart": "node scripts/prepare-assets.mjs"
+    "prestart": "node scripts/prepare-assets.mjs",
+    "cf:build": "node scripts/prepare-assets.mjs && opennextjs-cloudflare build",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview"
   },
   "dependencies": {
     "@supabase/ssr": "latest",
@@ -33,6 +36,8 @@
     "eslint": "latest",
     "eslint-config-next": "latest",
     "tailwindcss": "latest",
-    "typescript": "latest"
+    "typescript": "latest",
+    "@opennextjs/cloudflare": "latest",
+    "wrangler": "latest"
   }
 }
