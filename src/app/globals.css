@@ -657,3 +657,68 @@ body{background:#000}
  .editorial-memory-portrait{height:330px;min-height:330px;width:100%}
  .editorial-memory-stats article{width:calc(50% - 5px)}
 }
+
+/* Reference composition: large portrait, compact recognition panel and hero metrics */
+.bloom-editorial .editorial-hero{
+  min-height:820px;
+  padding-top:clamp(70px,8vw,112px);
+  background:
+    radial-gradient(ellipse at 19% 8%,rgba(255,48,0,.98) 0%,rgba(150,15,0,.56) 19%,transparent 43%),
+    radial-gradient(ellipse at 57% 58%,rgba(255,42,0,.19),transparent 34%),
+    #000;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:0 0 28px 28px;
+}
+.bloom-editorial .editorial-hero-copy{max-width:43%;padding-top:12px}
+.bloom-editorial .editorial-hero h1{font-size:clamp(54px,6.1vw,88px);max-width:510px;line-height:.9;letter-spacing:-.065em}
+.bloom-editorial .editorial-hero h1 em{color:#fff}
+.bloom-editorial .editorial-lead{max-width:300px;font-size:11px;line-height:1.65}
+.bloom-editorial .editorial-portrait{right:20%;width:min(42%,560px);height:88%;z-index:2}
+.bloom-editorial .editorial-wordmark{font-size:clamp(115px,17vw,245px);bottom:5%;z-index:3}
+.editorial-recognition{position:absolute;z-index:5;right:4.5%;top:6%;width:25%;display:grid;grid-template-columns:82px 1fr 24px;gap:10px;align-items:center}
+.editorial-recognition-image{height:82px;position:relative;overflow:hidden;background:radial-gradient(circle at 40% 20%,#ff4b14,#210400)}
+.editorial-recognition-image img{object-fit:cover;object-position:center 25%;filter:grayscale(1) contrast(1.2) sepia(.4)}
+.editorial-recognition-copy{display:flex;flex-direction:column;gap:7px}
+.editorial-recognition-copy strong{font-size:10px;font-weight:500}
+.editorial-recognition-copy span{font-size:8px;line-height:1.5;color:#aaa}
+.editorial-recognition-dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#f7f5f4;color:#090909;font-size:13px}
+.editorial-hero-stats{position:absolute;z-index:5;right:4.5%;top:25%;width:25%;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.editorial-hero-stats article{display:flex;flex-direction:column;gap:8px}
+.editorial-hero-stats strong{font-size:clamp(30px,3.8vw,53px);font-weight:300;letter-spacing:-.07em;line-height:1}
+.editorial-hero-stats span{font-size:9px;text-transform:uppercase;letter-spacing:.08em}
+.editorial-hero-stats p{font-size:8px;line-height:1.5;color:#999;margin:0;max-width:120px}
+.bloom-editorial .editorial-side-note{display:none}
+@media(max-width:800px){
+ .bloom-editorial .editorial-hero{min-height:760px;padding:65px 7% 45px;width:calc(100% - 16px);background:radial-gradient(ellipse at 18% 5%,rgba(255,48,0,.9),transparent 40%),radial-gradient(ellipse at 55% 65%,rgba(255,42,0,.18),transparent 40%),#000}
+ .bloom-editorial .editorial-hero-copy{max-width:72%;padding-top:0}
+ .bloom-editorial .editorial-hero h1{font-size:clamp(48px,9vw,72px);margin:26px 0 14px}
+ .bloom-editorial .editorial-lead{font-size:10px;max-width:245px}
+ .bloom-editorial .editorial-portrait{right:5%;width:66%;height:58%;bottom:0}
+ .bloom-editorial .editorial-wordmark{font-size:clamp(95px,20vw,150px);bottom:4%;left:3%;right:3%}
+ .editorial-recognition{right:5%;top:auto;bottom:26%;width:43%;grid-template-columns:54px 1fr 20px;gap:7px}
+ .editorial-recognition-image{height:54px}
+ .editorial-recognition-copy strong{font-size:8px}
+ .editorial-recognition-copy span{font-size:7px}
+ .editorial-recognition-dot{width:19px;height:19px}
+ .editorial-hero-stats{top:auto;right:6%;bottom:8%;width:44%;gap:9px}
+ .editorial-hero-stats strong{font-size:clamp(27px,7vw,39px)}
+ .editorial-hero-stats span{font-size:7px}
+ .editorial-hero-stats p{font-size:7px}
+}
+@media(max-width:480px){
+ .bloom-editorial .editorial-hero{min-height:710px;padding-top:52px}
+ .bloom-editorial .editorial-hero-copy{max-width:92%}
+ .bloom-editorial .editorial-hero h1{font-size:clamp(46px,12vw,58px)}
+ .bloom-editorial .editorial-actions{margin-top:18px;gap:7px}
+ .bloom-editorial .editorial-pill{min-height:38px;font-size:9px;gap:10px;padding-left:13px}
+ .bloom-editorial .editorial-pill span{width:27px;height:27px}
+ .bloom-editorial .editorial-portrait{width:78%;height:53%;right:0}
+ .bloom-editorial .editorial-wordmark{font-size:clamp(86px,21vw,112px);bottom:5%}
+ .editorial-recognition{bottom:27%;width:48%;grid-template-columns:44px 1fr;right:4%}
+ .editorial-recognition-image{height:44px}
+ .editorial-recognition-dot{display:none}
+ .editorial-hero-stats{width:48%;bottom:7%;right:4%;gap:6px}
+ .editorial-hero-stats strong{font-size:27px}
+ .editorial-hero-stats span{font-size:6px}
+ .editorial-hero-stats p{font-size:6px}
+}
