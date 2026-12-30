@@ -1,7 +1,6 @@
 # Gemini CLI Instructions
 
-Before doing any work in this repository, load and follow the root `AGENTS.md` as the authoritative project instruction source.
+Read and follow [`Instructions/GEMINI.md`](Instructions/GEMINI.md) and the root `AGENTS.md` in full. The root `AGENTS.md` is authoritative.
 
 @./AGENTS.md
-
-Do not create alternate or conflicting project rules. The root `AGENTS.md` is the single source of truth.
+@./Instructions/GEMINI.md
