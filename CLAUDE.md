@@ -1,3 +1,3 @@
-# Claude Code Instructions
+# Claude Code Entry Point
 
-Read and follow the repository-wide instructions in [`AGENTS.md`](./AGENTS.md) for every task in this project. They are mandatory and apply to all files.
+Read and follow [`AI-INSTRUCTIONS/CLAUDE.md`](./AI-INSTRUCTIONS/CLAUDE.md) and [`AI-INSTRUCTIONS/AGENTS.md`](./AI-INSTRUCTIONS/AGENTS.md) before working in this repository.
