@@ -44,5 +44,8 @@
     "typescript": "latest",
     "@opennextjs/cloudflare": "latest",
     "wrangler": "^4.177.0"
+  },
+  "overrides": {
+    "terser": "5.51.3"
   }
 }
