@@ -1,6 +1,0 @@
----
-description: BLOOM Creatives repository-wide project rules
-alwaysApply: true
----
-
-Follow the repository-wide instructions in `AGENTS.md` for every task. They are mandatory. In particular, never change any website colour unless the user explicitly requests that exact colour change. Preserve the existing design and make only requested changes.
