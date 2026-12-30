@@ -1,39 +1,56 @@
-"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 
-import { useEffect } from "react";
-import { ArrowDown, ArrowUpRight, Asterisk } from "lucide-react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+const work = [
+  { title: "Lewis Hamilton", type: "Motorsport editorial", image: "/assets/posters/Lewis Hamilton 07.png", className: "work-large" },
+  { title: "Billie Eilish", type: "Music campaign artwork", image: "/assets/posters/Billie Eilish 04.webp", className: "" },
+  { title: "The Last Sunset", type: "Creative poster design", image: "/assets/posters/hero-last-sunset.webp", className: "" }
+];
 
 export default function Home() {
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const ctx = gsap.context(() => {
-      gsap.from(".hero-line", { y: 70, opacity: 0, duration: 1.1, stagger: 0.12, ease: "power4.out" });
-      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
-        gsap.from(el, { y: 36, opacity: 0, duration: 0.9, ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 88%" } });
-      });
-    });
-    return () => ctx.revert();
-  }, []);
-
   return (
     <main>
-      <nav className="nav"><a className="brand" href="#top">BLOOM<span>®</span></a><div className="nav-links"><a href="#work">Work</a><a href="#studio">Studio</a><a href="#contact">Contact <ArrowUpRight size={14}/></a></div><span className="availability"><i/> AVAILABLE FOR SELECT PROJECTS</span></nav>
-      <section className="hero" id="top">
-        <div className="hero-kicker hero-line"><Asterisk size={16}/> INDEPENDENT CREATIVE STUDIO · SRI LANKA / WORLDWIDE</div>
-        <h1><span className="hero-line">MAKE</span><span className="hero-line outline">YOUR MARK<span className="dot">.</span></span></h1>
-        <div className="hero-bottom"><p className="hero-line">We build distinctive identities and digital experiences for brands ready to move culture forward.</p><a className="round-link" href="#work" aria-label="Explore work"><ArrowDown/></a><span className="hero-index">CREATIVITY WITH INTENT<br/>EST. 2024 — 2026</span></div>
-        <div className="hero-glow"/>
+      <SiteHeader/>
+      <section className="hero">
+        <div className="hero-kicker"><span className="status-dot" /> INDEPENDENT CREATIVE STUDIO · EST. BLOOM</div>
+        <h1>Designing the<br /><span>next visual era.</span></h1>
+        <div className="hero-bottom">
+          <p>Thoughtful design. Distinctive identities.<br />Visual stories made to leave a mark.</p>
+          <a className="round-link" href="#work" aria-label="Explore selected work"><ArrowDownRight size={24} /></a>
+          <span className="hero-index">01 / 04 — CREATIVE DIRECTION</span>
+        </div>
+        <div className="hero-fan" aria-label="Selected BLOOM CREATIVES poster artwork">
+          <div className="hero-fan-card fan-left"><Image src="/assets/posters/Billie Eilish 04.webp" alt="Billie Eilish poster artwork" fill sizes="(max-width: 800px) 34vw, 18vw" priority /></div>
+          <div className="hero-fan-card fan-middle"><Image src="/assets/posters/hero-last-sunset.webp" alt="The Last Sunset creative poster" fill sizes="(max-width: 800px) 38vw, 20vw" priority /></div>
+          <div className="hero-fan-card fan-right"><Image src="/assets/posters/The Weeknd Design 03.webp" alt="The Weeknd poster artwork" fill sizes="(max-width: 800px) 34vw, 18vw" priority /></div>
+        </div>
       </section>
-      <section className="intro" id="studio" data-reveal><span className="eyebrow">01 / THE STUDIO</span><p>Good design gets noticed.<br/><em>Great design gets remembered.</em></p><span className="intro-note">Strategy, identity and digital craft — brought together to create work with a point of view.</span></section>
-      <section className="work" id="work"><div className="section-head" data-reveal><span className="eyebrow">02 / SELECTED WORK</span><span>BUILT TO BE DISTINCTIVE ↘</span></div><div className="work-grid">
-        <a className="work-card work-large" href="#contact" data-reveal><div className="work-image poster-one"/><div className="work-meta"><b>01 — BRAND IDENTITIES</b><span>Make it unmistakable ↗</span></div></a>
-        <a className="work-card work-small" href="#contact" data-reveal><div className="work-image poster-two"/><div className="work-meta"><b>02 — VISUAL CAMPAIGNS</b><span>Make it impossible to ignore ↗</span></div></a>
-      </div></section>
-      <section className="manifesto" data-reveal><span className="eyebrow">03 / OUR APPROACH</span><h2>LESS NOISE.<br/><span>MORE MEANING.</span></h2><p>We turn ambitious ideas into clear, confident and memorable creative work.</p></section>
-      <footer id="contact"><div className="footer-top"><span className="eyebrow">04 / HAVE A GOOD ONE IN MIND?</span><a href="mailto:hello@bloomcreatives.studio">LET’S TALK <ArrowUpRight/></a></div><div className="footer-bottom"><a className="brand" href="#top">BLOOM<span>®</span></a><span>BUILDING BRANDS. CREATING IMPACT.</span><span>© BLOOM CREATIVES 2026</span></div></footer>
+      <div className="studio-marquee" aria-label="BLOOM CREATIVES services"><div className="studio-marquee-track"><span>VISUAL IDENTITY</span><i>✳</i><span>CREATIVE DIRECTION</span><i>✳</i><span>DIGITAL EXPERIENCES</span><i>✳</i><span>VISUAL IDENTITY</span><i>✳</i><span>CREATIVE DIRECTION</span><i>✳</i><span>DIGITAL EXPERIENCES</span><i>✳</i></div></div>
+      <section className="intro section-wrap" id="about">
+        <p className="eyebrow">01 — A LITTLE INTRODUCTION</p>
+        <div className="intro-grid">
+          <h2>Ideas shaped<br />into <span>visual impact.</span></h2>
+          <div><p>BLOOM CREATIVES is an independent creative studio focused on building meaningful visual experiences — from expressive graphic design to thoughtful digital spaces.</p><Link className="text-link" href="/about">MEET THE DESIGNER <ArrowUpRight size={16} /></Link></div>
+        </div>
+      </section>
+      <section className="work-section section-wrap" id="work">
+        <div className="section-heading"><div><p className="eyebrow">02 — SELECTED WORK</p><h2>A few things<br />we&apos;ve <span>made.</span></h2></div><p>A selection of visual experiments,<br />identities and stories.</p></div>
+        <div className="work-grid">
+          {work.map((item, index) => <article className={`work-card ${item.className}`} key={item.title}>
+            <div className="work-image"><Image src={item.image} alt={item.title} fill sizes="(max-width: 700px) 100vw, 50vw" priority={index === 0} /></div>
+            <div className="work-meta"><div><h3>{item.title}</h3><p>{item.type}</p></div><span>0{index + 1}</span></div>
+          </article>)}
+        </div>
+        <Link className="text-link all-work" href="/gallery">EXPLORE THE GALLERY <ArrowUpRight size={16} /></Link>
+      </section>
+      <section className="services section-wrap" id="services">
+        <p className="eyebrow">03 — WHAT WE DO</p>
+        <div className="services-row"><h2>Design with<br /><span>purpose.</span></h2><div className="service-list"><p>01 <span>Brand identity & logo design</span></p><p>02 <span>Posters & campaign visuals</span></p><p>03 <span>Social media design</span></p><p>04 <span>Web design & digital experiences</span></p></div></div>
+      </section>
+      <SiteFooter/>
     </main>
   );
 }
