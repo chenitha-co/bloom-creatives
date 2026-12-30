@@ -29,6 +29,9 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Audit dependency security
+        run: npm audit --audit-level=high
+
       - name: Check formatting and lint
         run: npm run lint
 
