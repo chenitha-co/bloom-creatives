@@ -65,7 +65,7 @@ These are the tools currently declared in the project. Not every dependency is n
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/ig-chenitha/bloom-creatives.git
+git clone https://github.com/chenitha-co/bloom-creatives.git
 cd bloom-creatives
 ```
 
