@@ -568,3 +568,23 @@ body{background:#000}
 @media(prefers-reduced-motion:reduce){
  .editorial-pill,.editorial-project-image img{transition:none}
 }
+
+
+/* Shared inner-page adaptation to the approved black / ember art direction */
+.inner-page,.gallery-page,.about-page,.services-page,.pricing-page,.feedback-page,.contact-page,.store-page{background:#000;color:#f7f5f4}
+.inner-page .section-wrap,.inner-page .inner-hero,.inner-page .gallery-page,.inner-page .contact-page,.inner-page .pricing-page,.inner-page .services-page,.inner-page .feedback-page,.inner-page .store-page{background:#000}
+.inner-page h1 span,.inner-page h2 span,.inner-page h3 span{color:#ff4a18}
+.inner-page .eyebrow,.inner-page .page-lead{color:#aaa5a2}
+.inner-page .price-card,.inner-page .contact-note,.inner-page .feedback-intro,.inner-page .feedback-empty,.inner-page .service-entry,.inner-page .template-card,.inner-page .contact-form,.inner-page .feedback-form,.inner-page .contact-aside,.inner-page .approved-feedback-card{background:#090909;border-color:rgba(255,255,255,.16);border-radius:8px}
+.inner-page .price-card:hover,.inner-page .template-card:hover,.inner-page .approved-feedback-card:hover{border-color:rgba(255,74,24,.7)}
+.inner-page .primary-btn,.inner-page .contact-submit{background:#f7f5f4;color:#090909;border-radius:999px}
+.inner-page .primary-btn:hover,.inner-page .contact-submit:hover{background:#ff4a18;color:#fff}
+.inner-page .gallery-image,.inner-page .about-portrait{background:#100604}
+.inner-page .gallery-card h2,.inner-page .service-entry h2{color:#f7f5f4}
+.inner-page .gallery-card:hover h2{color:#ff4a18}
+.inner-page .feedback-stars{color:#ff5a2b}
+.inner-page .contact-aside>a:hover{color:#ff5a2b}
+@media(max-width:800px){
+ .inner-page .section-wrap{width:calc(100% - 16px);padding:65px 7%}
+ .inner-page .inner-hero{padding-left:7%;padding-right:7%}
+}
