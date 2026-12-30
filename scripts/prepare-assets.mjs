@@ -25,7 +25,7 @@ async function updateReferences(dir) {
   for (const entry of entries) {
     const path = join(dir, entry.name);
     if (entry.isDirectory()) { if (!["node_modules", ".git", ".next", ".open-next"].includes(entry.name)) await updateReferences(path); }
-    else if (/\.(html|css|js|json|xml|txt|svg)$/i.test(entry.name)) {
+    else if (/\.(html|css|js|jsx|ts|tsx|mjs|json|xml|txt|svg)$/i.test(entry.name)) {
       const data = await readFile(path, "utf8");
       const updated = data
         .replaceAll(oldName, newName)
