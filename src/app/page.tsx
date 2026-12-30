@@ -28,6 +28,17 @@ export default function Home() {
         <div className="editorial-portrait" aria-label="BLOOM CREATIVES founder portrait">
           <Image src="/assets/chenitha-portrait.png" alt="Creative portrait for BLOOM CREATIVES" fill priority sizes="(max-width: 800px) 90vw, 48vw"/>
         </div>
+        <div className="editorial-recognition">
+          <div className="editorial-recognition-image">
+            <Image src="/assets/chenitha-portrait.png" alt="BLOOM CREATIVES portrait detail" fill sizes="100px"/>
+          </div>
+          <div className="editorial-recognition-copy"><strong>Recognition</strong><span>Distinctive visual systems built to make brands remembered.</span></div>
+          <span className="editorial-recognition-dot">↗</span>
+        </div>
+        <div className="editorial-hero-stats">
+          <article><strong>100%</strong><span>Tailored direction</span><p>Every detail shaped around your brand.</p></article>
+          <article><strong>360°</strong><span>Connected thinking</span><p>One clear system across every touchpoint.</p></article>
+        </div>
         <div className="editorial-side-note"><span>01 / 03</span><span>Strategy<br/>to identity<br/>to impact.</span></div>
         <div className="editorial-wordmark" aria-hidden="true">BLOOM</div>
       </section>
