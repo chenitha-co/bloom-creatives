@@ -38,7 +38,7 @@ async function updateReferences(dir) {
     const path = join(dir, entry.name);
     if (entry.isDirectory()) {
       await updateReferences(path);
-    } else if (/\\.(html|css|js|jsx|ts|tsx|mjs|json|xml|txt|svg)$/i.test(entry.name)) {
+    } else if (/\.(html|css|js|jsx|ts|tsx|mjs|json|xml|txt|svg)$/i.test(entry.name)) {
       const data = await readFile(path, "utf8");
       const updated = data
         .replaceAll(oldName, newName)
