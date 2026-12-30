@@ -7,7 +7,8 @@ import SiteFooter from "@/components/SiteFooter";
 const projects=[
  {title:"Lewis Hamilton",type:"Motorsport editorial poster",image:"/assets/posters/Lewis Hamilton 07.png"},
  {title:"Billie Eilish",type:"Music campaign artwork",image:"/assets/posters/Billie Eilish 04.webp"},
- {title:"The Last Sunset",type:"Creative poster design",image:"/assets/posters/hero-last-sunset.webp"},
+ {title:"Coffee Poster",type:"Advertising poster design",image:"/assets/posters/Coffee Poster.webp"},
+ {title:"Hamburger Promotion",type:"Advertising poster design",image:"/assets/posters/Hamburger Designs 02.png"},
  {title:"Spyre",type:"Brand identity design",image:"/assets/logos/Spyre Identity.jpg"},
  {title:"Tobaco",type:"Visual identity design",image:"/assets/logos/Tobaco Identity.jpg"},
  {title:"The Weeknd",type:"Music poster design",image:"/assets/posters/The Weeknd Design 03.webp"}
