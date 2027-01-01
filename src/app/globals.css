@@ -722,3 +722,9 @@ body{background:#000}
  .editorial-hero-stats span{font-size:6px}
  .editorial-hero-stats p{font-size:6px}
 }
+
+/* Archivo Black for headings (single-weight face, so claim all weights to avoid faux bold) */
+@font-face{font-family:'Archivo Black';src:url('../../assets/fonts/ArchivoBlack-Regular.woff') format('woff');font-weight:100 900;font-style:normal;font-display:swap}
+h1,h2,h3{font-family:'Archivo Black','Outfit',Arial,sans-serif}
+h1,.footer h2{letter-spacing:-.03em!important}
+@media(max-width:600px){h1,.footer h2{font-size:clamp(30px,9.4vw,56px)!important;line-height:1!important}}
